@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Encina</title>
-<meta name="description" content="La Encina, restaurante en Fuente del Arco (Badajoz): cocina extremeña reinterpretada, ibérico de la dehesa, brasa de leña de encina y menú de temporada. Reserva tu mesa.">
+<meta name="description" content="La Encina, restaurante de cocina innovadora en Fuente del Arco (Badajoz): recetario extremeño con técnica de vanguardia, fermentos, ibérico de la dehesa, brasa de leña de encina y menú de temporada. Reserva tu mesa.">
 <link rel="canonical" href="https://nexobalance.github.io/la-encina/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b0a08">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="La Encina · Fuente del Arco">
-<meta property="og:description" content="Cocina extremeña de siempre, mirada otra vez. A la brasa de leña de encina, en Fuente del Arco (Badajoz).">
+<meta property="og:description" content="Cocina innovadora con raíz extremeña: técnica de vanguardia, fermentos y brasa de encina, en Fuente del Arco (Badajoz).">
 <meta property="og:url" content="https://nexobalance.github.io/la-encina/">
 <meta property="og:locale" content="es_ES">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"La Encina","servesCuisine":["Cocina extremeña","Cocina de temporada"],"priceRange":"€€€","acceptsReservations":true,
+{"@context":"https://schema.org","@type":"Restaurant","name":"La Encina","servesCuisine":["Cocina innovadora","Cocina extremeña","Cocina de temporada"],"priceRange":"€€€","acceptsReservations":true,
 "address":{"@type":"PostalAddress","streetAddress":"Plaza Mayor, 1","addressLocality":"Fuente del Arco","addressRegion":"Badajoz","postalCode":"06980","addressCountry":"ES"},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Sunday"],"opens":"13:30","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"13:30","closes":"23:30"}]}
 </script>
@@ -177,6 +177,21 @@ background-image:linear-gradient(90deg,transparent 46px,rgba(181,73,43,.35) 46px
 .cita{margin-top:30px;font:italic 400 clamp(26px,2.4vw,34px)/1.1 "Libre Caslon Condensed",serif;color:var(--alm)}
 @media(max-width:900px){.cuad{grid-template-columns:minmax(0,1fr)}.hoja{padding:30px 22px 34px 56px}.hoja .ojo{position:static;transform:rotate(-2deg);text-align:left;max-width:none;margin-top:12px}}
 
+/* el taller */
+.lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:48px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.ficha{background:var(--bg);padding:clamp(24px,2.6vw,36px);display:grid;gap:12px;align-content:start;position:relative;transition:background .3s}
+.ficha:hover{background:#12100c}
+.ficha .cod{display:flex;justify-content:space-between;font:600 11.5px Figtree;letter-spacing:.2em;color:var(--soft)}
+.ficha .cod span:last-child{color:var(--ember)}
+.ficha .dato{font:400 clamp(48px,4.6vw,72px)/1 "Libre Caslon Condensed",serif;color:var(--gold2);margin-top:10px}
+.ficha .dato small{font-size:.4em;color:var(--soft);margin-left:6px}
+.ficha h3{font-size:30px;color:var(--ink)}
+.ficha p{color:var(--soft);font-size:15.5px}
+.ficha .en{font-size:14px;color:#cbbd9c;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.ficha .en b{color:var(--gold);font-weight:600}
+@media(max-width:1000px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lab{grid-template-columns:minmax(0,1fr)}}
+
 /* filosofía */
 .c360{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:56px}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,36px);display:grid;gap:14px;align-content:start}
@@ -294,7 +309,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <header class="top" id="top">
   <nav class="nav" aria-label="Principal">
-    <div class="links"><a href="#pueblo">El pueblo</a><a href="#carta">La carta</a><a href="#cuaderno">El cuaderno</a><a href="#temporada">Temporada</a><a href="#visitanos">Visítanos</a></div>
+    <div class="links"><a href="#pueblo">El pueblo</a><a href="#carta">La carta</a><a href="#taller">El taller</a><a href="#cuaderno">El cuaderno</a><a href="#visitanos">Visítanos</a></div>
     <a class="logo" href="#inicio" aria-label="La Encina, inicio"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c2a566" stroke-width="1.6" stroke-linecap="round"><path d="M20 36V22M20 26l-5-4M20 24l5-5"/><path d="M9 20c-4-1-5-7-1-9 0-5 6-7 9-4 2-4 9-3 9 1 5-1 8 4 5 7 3 3 0 8-5 7-1 3-6 4-8 1-3 2-8 1-9-3z"/><path d="M8 36h24"/></svg><span>La Encina<small>Fuente del Arco</small></span></a>
     <a class="btn" href="#reservar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Reservar mesa</a>
   </nav>
@@ -305,9 +320,9 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
   <div class="stage">
     <canvas id="fire" aria-hidden="true"></canvas>
     <div class="hero-in">
-      <p class="eye">Casa de comidas · desde la plaza</p>
+      <p class="eye">Cocina innovadora · raíz extremeña</p>
       <h1>A la brasa <em>de encina</em></h1>
-      <p class="lead">Cocina extremeña de siempre, mirada otra vez. Producto de la dehesa, leña de encina y la sobremesa de un pueblo que no tiene prisa.</p>
+      <p class="lead">El recetario del pueblo, llevado a la vanguardia: fermentos, maduraciones y técnica de precisión sobre producto de la dehesa y fuego de encina.</p>
     </div>
     <span class="coord l">Campiña Sur</span><span class="coord r">Fuente del Arco · Badajoz</span>
     <div class="cta"><a class="btn" href="#reservar">Reservar mesa</a><button class="btn line" type="button" data-open="Para empezar">Ver carta</button></div>
@@ -318,15 +333,15 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
   <div class="wrap">
     <p class="eye">Nº 01 · El pueblo</p>
     <div class="pueblo">
-      <p class="big">Una plaza, una iglesia con su nido de cigüeñas y una <em>encina en la puerta</em>. Aquí se come como se ha comido siempre: despacio.</p>
+      <p class="big">Una plaza, una iglesia con su nido de cigüeñas y una <em>encina en la puerta</em>. Y dentro, una cocina que mira hacia delante.</p>
       <div class="txt">
         <p>La Encina ocupa la casa de labor de la plaza de Fuente del Arco, en la Campiña Sur, entre la dehesa y la sierra. Paredes de cal, zócalo de almagre, vigas de castaño y una lumbre que no se apaga en todo el invierno.</p>
-        <p>Cocinamos lo que nos trae el pueblo: el cordero de los pastores, el queso de la quesería del valle, el aceite de la almazara y lo que haya dado la huerta esa semana.</p>
-        <span class="note hand">“Aquí lo bueno se hace sin prisa” — la abuela Petra</span>
+        <p>Partimos de lo que nos trae el pueblo (el cordero de los pastores, el queso del valle, el aceite de la almazara) y lo pasamos por un taller de fermentos, maduraciones y cocciones de precisión. Ningún plato de la carta existía antes: todos nacen de uno que sí.</p>
+        <span class="note hand">“Innovar es que la abuela lo pruebe y diga: esto es lo mío, pero mejor.”</span>
       </div>
     </div>
     <div class="datos">
-      <div><b>1</b><span>plaza, la del pueblo</span></div>
+      <div><b>40+</b><span>fermentos y curados propios en la despensa</span></div>
       <div><b>12 km</b><span>hasta el pastor más lejano de la carne</span></div>
       <div><b>100 %</b><span>leña de encina en la brasa</span></div>
       <div><b>4</b><span>cartas al año, una por estación</span></div>
@@ -346,11 +361,18 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
   </div>
 </section>
 
+<section class="band" id="taller">
+  <div class="wrap">
+    <div class="shead"><div><p class="eye">Nº 03 · El taller</p><h2>Donde la tradición se investiga</h2><p class="sub">Detrás de la cocina hay un pequeño laboratorio. Aquí se fermenta, se madura y se prueba cada idea durante meses antes de llegar a la mesa. Estas son las técnicas que más usamos.</p></div></div>
+    <div class="lab" id="lab"></div>
+  </div>
+</section>
+
 <section class="band cal" id="cuaderno">
   <div class="wrap">
-    <p class="eye">Nº 03 · El cuaderno de la abuela</p>
+    <p class="eye">Nº 04 · El cuaderno de la abuela</p>
     <h2>Así se hacía en casa</h2>
-    <p class="sub">Las recetas salen de un cuaderno de tapas de hule que pasó de la abuela Petra a la cocina. A la izquierda, lo que ella escribió. A la derecha, lo que hacemos nosotros sin traicionarla.</p>
+    <p class="sub">Las recetas salen de un cuaderno de tapas de hule que pasó de la abuela Petra a la cocina. A la izquierda, lo que ella escribió. A la derecha, lo que sale del taller sin traicionarla.</p>
     <div class="cuad">
       <div>
         <div class="rtabs" role="tablist" aria-label="Recetas del cuaderno" id="rtabs"></div>
@@ -363,7 +385,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <section class="band" id="cocina">
   <div class="wrap">
-    <p class="eye">Nº 04 · Cocina 360</p>
+    <p class="eye">Nº 05 · Cocina 360</p>
     <h2>Una vuelta entera</h2>
     <p class="sub">De la tierra a la cocina, de la cocina a tu mesa y de tu mesa otra vez al pueblo.</p>
     <div class="c360" id="c360"></div>
@@ -372,14 +394,14 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <section class="band" id="temporada" style="padding-top:0">
   <div class="wrap">
-    <div class="shead"><div><p class="eye">Nº 05 · Temporada</p><h2>Lo que manda el campo</h2><p class="sub">La carta cambia cuatro veces al año. Esto es lo que trae ahora la estación.</p></div><div class="stabs tabs" role="tablist" aria-label="Estaciones" id="stabs"></div></div>
+    <div class="shead"><div><p class="eye">Nº 06 · Temporada</p><h2>Lo que manda el campo</h2><p class="sub">La carta cambia cuatro veces al año. Esto es lo que trae ahora la estación.</p></div><div class="stabs tabs" role="tablist" aria-label="Estaciones" id="stabs"></div></div>
     <div class="season" id="season"></div>
   </div>
 </section>
 
 <section class="band cal" id="calendario">
   <div class="wrap">
-    <p class="eye">Nº 06 · El año en el pueblo</p>
+    <p class="eye">Nº 07 · El año en el pueblo</p>
     <h2>Cada mes tiene su mesa</h2>
     <p class="sub">Las fechas grandes de la casa siguen el calendario del campo: la matanza, el aceite nuevo, el esquileo, la vendimia y la montanera.</p>
     <div class="year" id="year"></div>
@@ -388,22 +410,22 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <section class="band" id="insignia">
   <div class="wrap">
-    <p class="eye">Nº 07 · Platos de la casa</p>
-    <h2>Los que no se tocan</h2>
+    <p class="eye">Nº 08 · Platos de la casa</p>
+    <h2>Los que nos definen</h2>
     <div class="sigs" id="sigs"></div>
   </div>
 </section>
 
 <section class="band cal" id="casa">
   <div class="wrap">
-    <div class="shead"><div><p class="eye">Nº 08 · Los nuestros</p><h2>A pocos kilómetros</h2><p class="sub">Trabajamos con ganaderos, hortelanos y queseros de la comarca a los que llamamos por su nombre. Cada hito marca lo que hay de su casa a nuestra cocina.</p></div></div>
+    <div class="shead"><div><p class="eye">Nº 09 · Los nuestros</p><h2>A pocos kilómetros</h2><p class="sub">Trabajamos con ganaderos, hortelanos y queseros de la comarca a los que llamamos por su nombre. Cada hito marca lo que hay de su casa a nuestra cocina.</p></div></div>
     <div class="prods" id="prods"></div>
   </div>
 </section>
 
 <section class="band" id="reservar">
   <div class="wrap">
-    <p class="eye">Nº 09 · Reservas</p>
+    <p class="eye">Nº 10 · Reservas</p>
     <h2>Tu mesa en la plaza</h2>
     <div class="book">
       <div class="panel">
@@ -449,7 +471,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <section class="band cal" id="visitanos">
   <div class="wrap">
-    <p class="eye">Nº 10 · Visítanos</p>
+    <p class="eye">Nº 11 · Visítanos</p>
     <h2>En la plaza, junto a la encina</h2>
     <div class="visit">
       <div class="mapa" id="mapa" role="img" aria-label="Plano dibujado a mano: La Encina en la Plaza Mayor, frente a la iglesia, con aparcamiento a dos minutos"></div>
@@ -619,27 +641,27 @@ const ART = {
 
 /* datos */
 const MENU = [
-  { c: 'Para empezar', n: 'Migas extremeñas', r: 'Migas de pan con ajo, pimentón y torreznos, como en el campo.', g: 'Migas crujientes, torrezno de ibérico, uvas encurtidas y yema curada en sal.', p: 14, a: ['gluten', 'huevo', 'sulfitos'] },
-  { c: 'Para empezar', n: 'Gazpacho extremeño', r: 'El gazpacho de pan, tomate y aceite de las tardes de verano.', g: 'Tomate de la huerta, pan de hogaza y aceite de la almazara; granizado de pepino.', p: 11, a: ['gluten'], veg: 1 },
-  { c: 'Para empezar', n: 'Zorongollo', r: 'Ensalada de pimientos asados con tomate y ajo.', g: 'Pimientos asados en brasa de encina, tomate confitado, huevo de codorniz y aceite ahumado.', p: 12, a: ['huevo'], veg: 1 },
-  { c: 'Para empezar', n: 'Torta de oveja', r: 'Queso de oveja cremoso, abierto por arriba y a cucharadas.', g: 'Templada al horno de leña, con membrillo de casa y pan tostado de bellota.', p: 16, a: ['lácteos', 'gluten'], veg: 1 },
+  { c: 'Para empezar', n: 'Migas extremeñas', r: 'Migas de pan con ajo, pimentón y torreznos, como en el campo.', g: 'Migas en tres texturas (crujiente, al humo y aire de pan tostado), torrezno lacado en garum de ibérico, uva fermentada y yema curada en sal.', p: 14, a: ['gluten', 'huevo', 'sulfitos'] },
+  { c: 'Para empezar', n: 'Gazpacho extremeño', r: 'El gazpacho de pan, tomate y aceite de las tardes de verano.', g: 'Gazpacho clarificado de tomate fermentado, granizado de pepino al nitrógeno y esferas de aceite de la almazara.', p: 11, a: ['gluten'], veg: 1 },
+  { c: 'Para empezar', n: 'Zorongollo', r: 'Ensalada de pimientos asados con tomate y ajo.', g: 'Pimientos asados en brasa de encina y madurados en su jugo, tomate deshidratado, yema de codorniz y aceite de humo de encina.', p: 12, a: ['huevo'], veg: 1 },
+  { c: 'Para empezar', n: 'Torta de oveja', r: 'Queso de oveja cremoso, abierto por arriba y a cucharadas.', g: 'Espuma caliente de torta de oveja, membrillo fermentado con koji y cristal de pan de bellota.', p: 16, a: ['lácteos', 'gluten'], veg: 1 },
   { c: 'Para empezar', n: 'Ibérico de bellota', r: 'Jamón cortado a cuchillo, como en la matanza.', g: 'Jamón, lomo y chorizo de la dehesa, con regañás de aceite de oliva.', p: 22, a: ['gluten'] },
-  { c: 'De la brasa', n: 'Caldereta de cordero', r: 'El guiso de cordero de las fiestas, con pimiento y vino.', g: 'Paletilla de cordero merino 24 horas a baja temperatura, terminada en brasa de encina; jugo de caldereta y patata ahumada.', p: 28, a: ['sulfitos'] },
-  { c: 'De la brasa', n: 'Prueba de cerdo', r: 'Carne de la matanza frita con ajo y pimentón.', g: 'Presa ibérica de bellota a la brasa, pimentón de la Vera y calabaza asada.', p: 26, a: [] },
-  { c: 'De la brasa', n: 'Secreto de la dehesa', r: 'El corte del ibérico que se hacía en la lumbre.', g: 'Secreto ibérico a la leña de encina, chalotas asadas y mojo de pimentón.', p: 24, a: [] },
+  { c: 'De la brasa', n: 'Caldereta de cordero', r: 'El guiso de cordero de las fiestas, con pimiento y vino.', g: 'Paletilla de merino madurada 14 días, 24 horas a 64 °C y glaseada en brasa de encina; jugo de caldereta con hígado ahumado y patata a la sal.', p: 28, a: ['sulfitos'] },
+  { c: 'De la brasa', n: 'Prueba de cerdo', r: 'Carne de la matanza frita con ajo y pimentón.', g: 'Presa ibérica de bellota a la brasa, aceite de pimentón de la Vera y calabaza asada en ceniza.', p: 26, a: [] },
+  { c: 'De la brasa', n: 'Secreto de la dehesa', r: 'El corte del ibérico que se hacía en la lumbre.', g: 'Secreto ibérico pincelado con garum de la casa, chalotas en ceniza y mojo de pimentón fermentado.', p: 24, a: [] },
   { c: 'Principales', n: 'Tencas fritas', r: 'Las tencas de las charcas, fritas y crujientes.', g: 'Tenca en escabeche tibio de naranja, encurtidos de temporada y hojas amargas.', p: 23, a: ['pescado', 'sulfitos'] },
-  { c: 'Principales', n: 'Garbanzos con cardillos', r: 'El potaje de los cardillos que se cogen en el campo.', g: 'Garbanzos melosos, cardillos salteados, caldo tostado de verduras y huevo a baja temperatura.', p: 19, a: ['huevo'], veg: 1 },
+  { c: 'Principales', n: 'Garbanzos con cardillos', r: 'El potaje de los cardillos que se cogen en el campo.', g: 'Garbanzos melosos, cardillos encurtidos, caldo tostado con miso de garbanzo de la casa y huevo a 63 °C.', p: 19, a: ['huevo'], veg: 1 },
   { c: 'Principales', n: 'Bacalao con zorongollo', r: 'El bacalao de los viernes con pimientos de la huerta.', g: 'Lomo confitado en aceite de la almazara, pil pil de pimiento asado.', p: 25, a: ['pescado'] },
-  { c: 'Postres', n: 'Perrunillas', r: 'Las pastas de manteca de las bodas y los bautizos.', g: 'Perrunilla tibia, helado de leche de oveja y canela.', p: 8, a: ['gluten', 'huevo', 'lácteos'], veg: 1 },
-  { c: 'Postres', n: 'Repápalos', r: 'Buñuelos de pan en leche con canela y limón.', g: 'Repápalos esponjosos, leche de canela infusionada y helado de bellota.', p: 9, a: ['gluten', 'lácteos', 'huevo', 'frutos de cáscara'], veg: 1 },
-  { c: 'Postres', n: 'Técula mécula', r: 'La tarta de almendra y yema de la tradición extremeña.', g: 'En porción fina y crujiente, con helado de aceite de oliva y naranja.', p: 9, a: ['frutos de cáscara', 'huevo', 'gluten'], veg: 1 }];
+  { c: 'Postres', n: 'Perrunillas', r: 'Las pastas de manteca de las bodas y los bautizos.', g: 'Perrunilla tibia recién horneada, helado de leche de oveja al nitrógeno y polvo de canela tostada.', p: 8, a: ['gluten', 'huevo', 'lácteos'], veg: 1 },
+  { c: 'Postres', n: 'Repápalos', r: 'Buñuelos de pan en leche con canela y limón.', g: 'Repápalos esponjosos, leche de canela infusionada en frío y helado de bellota al nitrógeno.', p: 9, a: ['gluten', 'lácteos', 'huevo', 'frutos de cáscara'], veg: 1 },
+  { c: 'Postres', n: 'Técula mécula', r: 'La tarta de almendra y yema de la tradición extremeña.', g: 'En lámina crujiente, crema de yema a baja temperatura y helado de aceite de oliva con naranja fermentada.', p: 9, a: ['frutos de cáscara', 'huevo', 'gluten'], veg: 1 }];
 const CATS = [['Para empezar', 'entrantes'], ['De la brasa', 'brasa'], ['Principales', 'principales'], ['Postres', 'postres'], ['Menú degustación', 'degustacion']];
 
 const SEASONS = {
   primavera: { n: 'Primavera', come: [['Espárrago triguero', 'cogido en el campo'], ['Criadillas de tierra', 'solo unas semanas'], ['Cordero merino', 'pastores de la sierra'], ['Habas tiernas', 'huerta de Julián']], go: [['Cardillos', 'hasta abril'], ['Naranja', 'de los patios']], menu: 'Primavera en la sierra', steps: ['Espárragos trigueros a la brasa, yema curada', 'Criadillas de tierra con huevo de corral', 'Habitas, menta y jamón de bellota', 'Cordero merino, ajos tiernos', 'Repápalos, fresas y leche de oveja'], price: 62 },
-  verano: { n: 'Verano', come: [['Tomate de huerta', 'variedades antiguas'], ['Pimiento', 'para asar a la leña'], ['Melón', 'de la vega del Guadiana'], ['Higos', 'de las higueras del pueblo']], go: [['Espárrago', 'hasta mayo'], ['Criadillas', 'ya no salen']], menu: 'Huerta y fuego', steps: ['Gazpacho extremeño helado', 'Zorongollo de pimientos de la leña', 'Tenca en escabeche suave', 'Presa ibérica a la brasa de encina', 'Melón, higos y helado de queso de oveja'], price: 62 },
+  verano: { n: 'Verano', come: [['Tomate de huerta', 'variedades antiguas'], ['Pimiento', 'para asar a la leña'], ['Melón', 'de la vega del Guadiana'], ['Higos', 'de las higueras del pueblo']], go: [['Espárrago', 'hasta mayo'], ['Criadillas', 'ya no salen']], menu: 'Huerta y fuego', steps: ['Gazpacho clarificado de tomate fermentado', 'Zorongollo de pimientos de la leña', 'Tenca en escabeche suave', 'Presa ibérica a la brasa de encina', 'Melón, higos y helado de queso de oveja'], price: 62 },
   otono: { n: 'Otoño', come: [['Tanas', 'setas de la dehesa'], ['Bellota', 'empieza la montanera'], ['Membrillo', 'del huerto viejo'], ['Granada', 'de los patios']], go: [['Tomate', 'primeras lluvias'], ['Higos', 'fin de septiembre']], menu: 'Montanera', steps: ['Tanas a la brasa, aceite nuevo', 'Crema de castaña y torrezno de ibérico', 'Perdiz en escabeche tibio', 'Prueba de cerdo ibérico con pimentón de la Vera', 'Técula mécula, membrillo y granada'], price: 65 },
-  invierno: { n: 'Invierno', come: [['Matanza', 'embutido curado en casa'], ['Cardillos', 'del campo'], ['Aceite nuevo', 'recién molido'], ['Naranja', 'de los patios']], go: [['Tanas', 'hasta las heladas'], ['Membrillo', 'último dulce']], menu: 'Invierno en la dehesa', steps: ['Migas extremeñas con uvas', 'Garbanzos con cardillos', 'Bacalao con zorongollo', 'Paletilla de cordero merino 24 horas a la brasa', 'Perrunillas tibias y helado de canela'], price: 65 }};
+  invierno: { n: 'Invierno', come: [['Matanza', 'embutido curado en casa'], ['Cardillos', 'del campo'], ['Aceite nuevo', 'recién molido'], ['Naranja', 'de los patios']], go: [['Tanas', 'hasta las heladas'], ['Membrillo', 'último dulce']], menu: 'Invierno en la dehesa', steps: ['Migas en tres texturas, garum de ibérico', 'Garbanzos con cardillos', 'Bacalao con zorongollo', 'Paletilla de cordero merino 24 horas a la brasa', 'Perrunillas tibias y helado de canela'], price: 65 }};
 const now = new Date(), mo = now.getMonth();
 const nowSeason = mo <= 1 || mo === 11 ? 'invierno' : mo <= 4 ? 'primavera' : mo <= 7 ? 'verano' : 'otono';
 let sOn = nowSeason;
@@ -679,15 +701,15 @@ const RECETAS = [
   { k: 'Caldereta', t: 'Caldereta de cordero', de: 'para las fiestas de agosto',
     ing: ['un cordero de la sierra, en trozos', 'una cabeza de ajos', '<s>dos</s> tres pimientos choriceros', 'laurel y una guindilla', 'un vaso de vino de pitarra', 'el hígado, frito y majado'],
     paso: 'Al fuego de leña toda la mañana. Moverlo poco.', ojo: '¡No se le mete prisa!',
-    giro: 'Paletilla de cordero merino 24 horas a baja temperatura y final en la brasa de encina. El jugo se reduce con el hígado majado, como ella, y se sirve aparte.', queda: 'El majado de hígado, el pimiento choricero y el vino de pitarra.', cambia: 'La cocción: lenta y exacta. Y la brasa al final, para el punto tostado.', p: 'Caldereta de cordero' },
+    giro: 'Paletilla madurada 14 días, cocinada 24 horas a 64 °C y glaseada en la brasa de encina. El jugo se reduce con el hígado majado y ahumado: como ella, pero más profundo.', queda: 'El majado de hígado, el pimiento choricero y el vino de pitarra.', cambia: 'Maduración, cocción a temperatura exacta y la brasa al final, para el punto tostado.', p: 'Caldereta de cordero' },
   { k: 'Migas', t: 'Migas del campo', de: 'para los días de matanza',
     ing: ['pan de dos días, en láminas finas', 'agua con sal para mojarlo', 'una cabeza de ajos', 'torreznos y chorizo', 'pimentón de la Vera, del dulce'],
     paso: 'Remojar la víspera. Moverlas sin parar hasta que suelten.', ojo: 'Con uvas, o con café como el abuelo',
-    giro: 'Migas crujientes por fuera y tiernas por dentro, torrezno de ibérico, uvas encurtidas y una yema curada en sal que se rompe en la mesa.', queda: 'El pan de hogaza, el ajo y el pimentón de la Vera.', cambia: 'La textura: dos cocciones. Y las uvas, encurtidas para que corten la grasa.', p: 'Migas extremeñas' },
+    giro: 'Migas en tres texturas: crujientes, al humo de encina y en aire de pan tostado. Torrezno lacado en garum de ibérico, uva fermentada y una yema curada en sal que se rompe en la mesa.', queda: 'El pan de hogaza, el ajo y el pimentón de la Vera.', cambia: 'Las texturas, el garum de la casa en lugar de sal y las uvas fermentadas para cortar la grasa.', p: 'Migas extremeñas' },
   { k: 'Perrunillas', t: 'Perrunillas', de: 'para la boda de la Mari',
     ing: ['un kilo de harina', 'medio de manteca de cerdo', 'medio de azúcar', 'dos huevos', 'la cáscara rallada de un limón', 'un chorrito de anís'],
     paso: 'Amasar con las manos frías. Al horno de leña, con la puerta entornada.', ojo: 'Que se abran por arriba',
-    giro: 'Perrunilla tibia recién horneada, helado de leche de oveja de la quesería del valle y un hilo de canela.', queda: 'La manteca, el limón y el anís. Sin tocar.', cambia: 'La temperatura: salen tibias del horno al plato, con el helado al lado.', p: 'Perrunillas' }];
+    giro: 'Perrunilla tibia recién horneada y helado de leche de oveja de la quesería del valle montado al nitrógeno delante de ti, con canela tostada.', queda: 'La manteca, el limón y el anís. Sin tocar.', cambia: 'El contraste: tibia del horno contra un helado hecho a −196 °C.', p: 'Perrunillas' }];
 let recOn = 0;
 const drawRec = () => {
   $('#rtabs').innerHTML = RECETAS.map((r, i) => `<button role="tab" type="button" aria-selected="${i === recOn}" data-r="${i}">${r.k}</button>`).join('');
@@ -698,6 +720,16 @@ const drawRec = () => {
 drawRec();
 $('#rtabs').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { recOn = +b.dataset.r; drawRec(); } });
 
+/* el taller */
+const LAB = [
+  ['F-01', 'Fermentación', 'Garum de ibérico', '180', 'días', 'Recortes del cerdo ibérico fermentados con sal y koji hasta lograr un caldo profundo que sustituye a la sal en media carta.', 'Migas, secreto, garbanzos'],
+  ['M-02', 'Maduración', 'Cordero madurado', '14', 'días', 'Paletillas de merino maduradas en cámara propia, envueltas en su propia grasa, para concentrar sabor y ternura.', 'Caldereta 24 horas'],
+  ['B-03', 'Brasa de precisión', 'Encina seca', '18', 'meses', 'Leña de poda de la dehesa secada año y medio; cocinamos con sonda y tres zonas de calor medidas, no a ojo.', 'Toda la brasa'],
+  ['T-04', 'Baja temperatura', 'Cocción lenta exacta', '64', '°C', 'La caldereta de la abuela, pero 24 horas a temperatura fija: la textura de siempre sin perder jugo.', 'Caldereta, garbanzos'],
+  ['N-05', 'Frío extremo', 'Helados al nitrógeno', '−196', '°C', 'Helado de bellota y de leche de oveja montado al momento con nitrógeno líquido: cristal más fino y sabor más limpio.', 'Repápalos, perrunillas'],
+  ['R-06', 'Cero desperdicio', 'Del recorte al plato', '0', '% basura orgánica', 'Lo que sobra de un plato es la base de otro: pieles a aceites, huesos a jugos y el pan del día anterior a migas y aire de pan.', 'Toda la carta']];
+$('#lab').innerHTML = LAB.map(([c, k, t, n, u, p, en]) => `<article class="ficha"><div class="cod"><span>${c} · ${k.toUpperCase()}</span><span>●</span></div><p class="dato">${n}<small>${u}</small></p><h3>${t}</h3><p>${p}</p><p class="en"><b>Lo encuentras en:</b> ${en}</p></article>`).join('');
+
 /* el año en el pueblo */
 const YEAR = [['Ene', 'Cena de matanza', 'La mesa larga del invierno: embutido de casa y caldo de cocido.'], ['Feb', 'Aceite nuevo', 'Cata con la almazara, con pan tostado y sal.'], ['Mar', 'Espárragos trigueros', 'Los primeros del campo, a la brasa.'], ['Abr', 'Criadillas de tierra', 'Solo unas semanas, con huevo de corral.'], ['May', 'Esquileo', 'Comida con los pastores al acabar el esquileo.'], ['Jun', 'San Juan en la plaza', 'Cena al fresco con mesas en la calle.'], ['Jul', 'Noches de gazpacho', 'Terraza hasta tarde, con melón y gazpacho helado.'], ['Ago', 'Fiestas', 'Caldereta de fiesta para quien vuelve al pueblo.'], ['Sep', 'Vendimia', 'Visita a la bodega de la Ribera del Guadiana.'], ['Oct', 'Tanas y castañas', 'Setas de la dehesa y la primera lumbre del año.'], ['Nov', 'Montanera', 'El cerdo ibérico empieza a comer bellota.'], ['Dic', 'Perrunillas', 'Horno de leña encendido para la Navidad.']];
 $('#year').innerHTML = YEAR.map(([m, h, p], i) => `<div class="mes${i === new Date().getMonth() ? ' hoy' : ''}"><b>${m}</b><h4>${h}</h4><p>${p}</p></div>`).join('');
@@ -706,7 +738,7 @@ $('#year').innerHTML = YEAR.map(([m, h, p], i) => `<div class="mes${i === new Da
 const ic = p => `<svg viewBox="0 0 64 64" fill="none" stroke="${G}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const C360 = [
   ['Origen', 'De la tierra', 'Producto de temporada, de vecinos con nombre y apellido, y aprovechado entero: de la raíz a la hoja.', ['Ibérico, cordero merino y quesos de oveja de la comarca', 'Lo que sobra de un plato es la base de otro', 'Si no es temporada, no está en la carta'], ic('<path d="M32 56V30M32 38l-9-7M32 34l9-8"/><path d="M14 28c-6-2-7-11-1-14 0-8 9-11 14-6 3-6 14-5 14 2 8-2 12 6 8 11 5 5 0 12-8 11-2 5-10 6-13 2-5 3-12 1-14-6z"/><path d="M10 56h44"/>')],
-  ['Técnica', 'A la cocina', 'Las recetas de siempre, con técnica de hoy para que sepan más a lo que son.', ['Brasa de leña de encina', 'Fermentados, curados y cocciones lentas', 'Emplatado limpio, sin esconder el producto'], ic('<path d="M12 40h40M12 46h40M18 40l-4 16M26 40l-2 16M38 40l2 16M46 40l4 16"/><path d="M24 34c-2-8 6-10 4-18 8 6 8 12 6 18M34 34c0-6 6-8 4-14 6 6 6 10 4 14"/>')],
+  ['Técnica', 'Al taller', 'Las recetas de siempre pasadas por técnica de vanguardia para que sepan más a lo que son.', ['Brasa de precisión con leña de encina', 'Garum, koji, miso y curados propios', 'Baja temperatura, nitrógeno y aires'], ic('<path d="M12 40h40M12 46h40M18 40l-4 16M26 40l-2 16M38 40l2 16M46 40l4 16"/><path d="M24 34c-2-8 6-10 4-18 8 6 8 12 6 18M34 34c0-6 6-8 4-14 6 6 6 10 4 14"/>')],
   ['Mesa', 'Y de vuelta al pueblo', 'Una sala tranquila, sin prisa, donde te contamos de dónde viene cada plato.', ['Sobremesa sin mirar el reloj', 'Menú para vecinos entre semana', 'Cenas con productores en cada estación'], ic('<circle cx="32" cy="30" r="14"/><circle cx="32" cy="30" r="8"/><path d="M10 14v20M7 14v8c0 3 6 3 6 0v-8M54 14c-4 3-5 10-4 18h4v22M10 34v20"/>')]];
 $('#c360').innerHTML = C360.map(([k, t, p, l, svg]) => `<article class="pill">${svg}<h3>${k}<br><span style="color:var(--soft);font-size:.7em">${t}</span></h3><p>${p}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
 
