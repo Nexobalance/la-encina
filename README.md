@@ -12,3 +12,4 @@ Web en vivo: https://nexobalance.github.io/bar-rubio/
 - **Carta y precios**: lista `MENU` en `index.html` (parte, nombre, precio y nota opcional).
 - **Horario**: lista `HOURS` (días, horas para pedir mesa y texto del horario).
 - **Reservas por WhatsApp**: en `index.html`, busca `const WHATSAPP = ''` y pon el número con prefijo de país, sin espacios ni + (por ejemplo `34600111222`). El cliente elige día, hora, personas y nombre, ve el mensaje «Hola, quería reservar una mesa…» y lo envía por WhatsApp. Mientras el número esté vacío, el botón llama al teléfono del bar.
+- **Reseñas de Google**: constante `RESENAS` en `index.html`. Ahora abre la ficha del bar en Google Maps; si pones el enlace de «Pedir reseñas» del Perfil de Empresa de Google, abrirá directamente la ventana para opinar.
