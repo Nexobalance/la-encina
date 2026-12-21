@@ -461,9 +461,10 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* RESERVAS: las peticiones de mesa llegan a este correo a través de FormSubmit (formsubmit.co).
-   La primera vez, FormSubmit manda un correo de activación a esta dirección: hay que pulsar "Activate".
-   Después, FormSubmit da un código alias que se puede poner aquí en lugar del correo para no mostrarlo en la web. */
+/* RESERVAS: cada petición de mesa llega por correo.
+   - Con WEB3FORMS_KEY (la clave que da web3forms.com al poner el correo): se envía por Web3Forms y el correo no se ve en la web.
+   - Sin clave: se envía por FormSubmit a RESERVAS (la primera vez hay que pulsar "Activate" en el correo que llega). */
+const WEB3FORMS_KEY = '';
 const RESERVAS = '';
 
 /* cabecera opaca al bajar */
@@ -643,11 +644,16 @@ $('#rf').addEventListener('submit', async e => {
     'Día': dia, 'Hora': slot, 'Personas': gente, 'Nombre': name, 'Teléfono': tel, 'Correo': mail || '(no lo ha dejado)', 'Comentarios': notes || '(ninguno)' };
   if (mail) data._replyto = mail;
   let ok = false;
+  const fd = new FormData(); Object.entries(data).forEach(([k, v]) => fd.append(k, v));
+  const url = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/' + RESERVAS;
+  if (WEB3FORMS_KEY) { fd.append('access_key', WEB3FORMS_KEY); fd.append('subject', data._subject); fd.append('from_name', 'Web Bar Rubio'); if (mail) fd.append('replyto', mail); }
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + RESERVAS, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    const r = await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: fd, signal: ctl.signal });
     const j = await r.json().catch(() => ({}));
     ok = r.ok && String(j.success) === 'true';
   } catch (err) { ok = false; }
+  clearTimeout(timer);
   btn.disabled = false; btn.textContent = 'Pedir la mesa';
   $('#rOk').innerHTML = ok
     ? `<div class="ok"><b>Petición enviada: mesa para ${esc(gente)}, ${esc(dia)} a las ${esc(slot)}</b>Te llamaremos al ${esc(tel)} para confirmarla. Hasta entonces la mesa no está confirmada.</div>`
