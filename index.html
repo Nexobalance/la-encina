@@ -107,8 +107,9 @@ header.top.solid{background:rgba(11,10,8,.84);backdrop-filter:blur(14px);-webkit
 .datos div{padding:22px 18px 0 0}
 .datos b{display:block;font:400 clamp(40px,4.4vw,64px)/1 "Libre Caslon Condensed",serif;color:var(--alm)}
 .datos span{color:var(--tsoft);font-size:15px}
-.skyline{margin-top:clamp(40px,6vw,80px);margin-bottom:-30px}
-.skyline svg{width:100%;height:auto}
+.foto{margin:clamp(40px,6vw,80px) 0 0;position:relative}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:800/533;max-height:640px;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -34px rgba(60,40,20,.55)}
+.foto figcaption{position:absolute;left:22px;bottom:18px;font:600 24px Caveat,cursive;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 @media(max-width:900px){.pueblo{grid-template-columns:minmax(0,1fr)}.datos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* carta: cabecera y tarjetas */
@@ -325,7 +326,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <header class="top" id="top">
   <nav class="nav" aria-label="Principal">
-    <div class="links"><a href="#bar">El bar</a><a href="#carta">La carta</a><a href="#servicios">Servicios</a><a href="#visitanos">Horario y cómo llegar</a></div>
+    <div class="links"><a href="#bar">El bar</a><a href="#carta">La carta</a><a href="#reservar">Reservar</a><a href="#visitanos">Horario y cómo llegar</a></div>
     <a class="logo" href="#inicio" aria-label="Bar Rubio, inicio"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c2a566" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h15v20a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3z"/><path d="M26 16h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-3"/><path d="M11 12c0-4 3-6 6-5 1-3 6-3 7 0 3-1 4 2 2 5"/><path d="M15 18v12M19 18v12M23 18v12" stroke-opacity=".5"/></svg><span>Bar Rubio<small>Fuente del Arco</small></span></a>
     <a class="btn" href="tel:+34924878174"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>924 878 174</a>
   </nav>
@@ -339,7 +340,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
     <div class="hero-in">
       <p class="eye">Bar · Fuente del Arco</p>
       <h1>Bar <em>Rubio</em></h1>
-      <p class="lead">Baguettes, raciones caseras y terraza en Fuente del Arco. De martes a domingo.</p>
+      <p class="lead">Baguettes, raciones caseras y tu terraza de confianza en Fuente del Arco. De martes a domingo.</p>
     </div>
     <span class="coord l">Calle Constitución, 3</span><span class="coord r">Fuente del Arco · Badajoz</span>
     <div class="cta"><button class="btn" type="button" data-open="Raciones">Ver la carta</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Bar+Rubio+Calle+Constituci%C3%B3n+3+Fuente+del+Arco" target="_blank" rel="noopener">Cómo llegar</a></div>
@@ -350,10 +351,9 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
   <div class="wrap">
     <p class="eye">Nº 01 · El bar</p>
     <div class="pueblo">
-      <p class="big">El bar del pueblo para el <em>almuerzo, el tapeo y la cena</em>, en la calle Constitución de Fuente del Arco.</p>
+      <p class="big">El bar del pueblo para el <em>almuerzo, el tapeo y la cena</em>, donde siempre.</p>
       <div class="txt">
-        <p>En Bar Rubio hay baguettes para cualquier hora y raciones para compartir: jamón, presa, carrillada, chipirones, croquetas caseras o una cazuela del día.</p>
-        <p>Tenemos terraza, carta de vinos y tronas para los más pequeños. Y si vienes en temporada, pide el tomate del pueblo.</p>
+        <p>En Bar Rubio hay baguettes para cualquier hora y raciones para compartir: jamón, presa, carrillada, chipirones, croquetas caseras y muchas más.</p>
         <span class="note hand">Te esperamos de martes a domingo.</span>
       </div>
     </div>
@@ -364,7 +364,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
       <div><b>3 €</b><span>desde, el montado de lomo</span></div>
     </div>
   </div>
-  <div class="skyline" id="skyline" aria-hidden="true"></div>
+  <div class="wrap"><figure class="foto"><img src="fuente-del-arco.jpg" width="800" height="533" alt="Vista de Fuente del Arco: casas blancas con tejados rojos y la torre de la iglesia, con olivos en el prado" loading="lazy"><figcaption>Fuente del Arco</figcaption></figure></div>
 </section>
 
 <section class="band" id="carta">
@@ -377,22 +377,14 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
   </div>
 </section>
 
-<section class="band cal" id="servicios">
-  <div class="wrap">
-    <p class="eye">Nº 03 · Servicios</p>
-    <h2>Para estar a gusto</h2>
-    <div class="serv"><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16 20 6l14 10H6z"/><path d="M20 16v18M12 34h16M10 24h20M14 24v10M26 24v10"/></svg><h3>Terraza</h3><p>Para comer o tomar algo al fresco.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h12l-1 10a5 5 0 0 1-10 0zM20 20v12M14 34h12"/></svg><h3>Carta de vinos</h3><p>Para acompañar las raciones.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v28M28 6v28M12 18h16M12 26h16M8 34h8M24 34h8"/></svg><h3>Tronas para bebés</h3><p>Venid con los peques sin problema.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="30" height="20" rx="3"/><path d="M5 16h30M10 25h8"/></svg><h3>Pago con tarjeta</h3><p>Tarjeta o efectivo, como prefieras.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="5"/><path d="M16 28V12h5a5 5 0 0 1 0 10h-5"/></svg><h3>Aparcamiento</h3><p>Fácil para aparcar cerca.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="8" r="3"/><path d="M20 12v10h8l3 9M20 17h7M14 20a9 9 0 1 0 11 11"/></svg><h3>Accesible</h3><p>Entrada y local accesibles.</p></div></div>
-  </div>
-</section>
-
 <section class="band" id="reservar">
   <div class="wrap">
-    <p class="eye">Nº 04 · Mesa</p>
-    <h2>¿Venís en grupo?</h2>
+    <p class="eye">Nº 03 · Mesa</p>
+    <h2>Reserva tu mesa</h2>
     <div class="book">
       <div class="panel">
         <h3>Llámanos</h3>
-        <p>La forma más rápida de guardar mesa o preguntar por la cazuela del día.</p>
+        <p>La forma más rápida de guardar mesa.</p>
         <a class="tel" href="tel:+34924878174">924 878 174</a>
         <div class="go"><a class="btn" href="tel:+34924878174">Llamar ahora</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Bar+Rubio+Calle+Constituci%C3%B3n+3+Fuente+del+Arco" target="_blank" rel="noopener">Cómo llegar</a></div>
       </div>
@@ -419,8 +411,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <section class="band cal" id="visitanos">
   <div class="wrap">
-    <p class="eye">Nº 05 · Horario y cómo llegar</p>
-    <h2>Calle Constitución, 3</h2>
+    <p class="eye">Nº 04 · Horario y cómo llegar</p>
     <div class="visit">
       <div>
         <p class="hint">Dirección</p>
@@ -428,14 +419,14 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
         <div class="go" style="grid-template-columns:repeat(2,max-content)"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Bar+Rubio+Calle+Constituci%C3%B3n+3+Fuente+del+Arco" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn line" href="tel:+34924878174">924 878 174</a></div>
         <h3>Cerca del bar</h3>
         <ul class="near">
-          <li>Ermita de Nuestra Señora del Ara<span>pinturas murales</span></li>
-          <li>Mina La Jayona<span>monumento natural</span></li>
+          <li>Ermita de Nuestra Señora del Ara<span>Capilla Sixtina Extremeña</span></li>
+          <li>Mina La Jayona<span>Monumento Natural</span></li>
         </ul>
       </div>
       <div>
         <h3 style="margin-top:0">Horario</h3>
         <ul class="hours" id="hours"></ul>
-        <p class="hint" style="margin-top:12px">Horario de la ficha de Google del bar. En festivos puede cambiar: llama para confirmar.</p>
+        <p class="hint" style="margin-top:12px">Horario habitual. En festivos puede cambiar: llama para confirmar.</p>
       </div>
     </div>
   </div>
@@ -444,7 +435,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <footer>
   <div class="fgrid">
-    <div class="flinks"><a href="#carta">La carta</a><a href="#servicios">Servicios</a><a href="#visitanos">Horario</a><a href="tel:+34924878174">Llamar</a></div>
+    <div class="flinks"><a href="#carta">La carta</a><a href="#reservar">Reservar</a><a href="#visitanos">Horario</a><a href="tel:+34924878174">Llamar</a></div>
     <div><p class="hint">Fuente del Arco · Badajoz</p><p style="margin-top:8px">Calle Constitución, 3<br><a href="tel:+34924878174">924 878 174</a></p></div>
     <div><p class="hand" style="font-size:30px;color:var(--gold);transform:rotate(-2deg)">El bar del pueblo.</p></div>
   </div>
@@ -558,24 +549,6 @@ const frame = () => {
 if (still) { for (let i = 0; i < 80; i++) frame(); }
 else { let on = true; const io = new IntersectionObserver(([en]) => { on = en.isIntersecting; }); io.observe(cv); const loop = () => { if (on && !document.hidden && !stageEl.classList.contains('vid-on')) frame(); requestAnimationFrame(loop); }; loop(); }
 
-/* el pueblo dibujado a mano, en almagre, encima del zócalo */
-{
-  const Uw = 1400, v = village(Uw, 23), B = 250, A = '#9b3a22';
-  let p = '';
-  v.houses.forEach(h => { p += `<path d="M${h.x} ${B}V${B - h.h}L${h.x + h.w / 2} ${B - h.h - h.roof}L${h.x + h.w} ${B - h.h}V${B}"/>`;
-    if (h.ch) p += `<path d="M${h.ch.x} ${B - h.h - h.roof * .45}V${B - h.h - h.roof * .6 - h.ch.h}h9V${B - h.h - h.roof * .3}"/>`;
-    h.win.forEach(w => p += `<rect x="${w.x}" y="${B - w.y - 11}" width="8" height="11" rx="1"/>`);
-    p += `<path d="M${h.x + h.w * .4} ${B}v-20h${Math.min(16, h.w * .22)}v20"/>`; });
-  const c = v.church, tx = c.x + c.nave - c.tw / 2, nx = tx + c.tw / 2, ny = B - c.th - 34;
-  p += `<path d="M${c.x} ${B}V${B - c.nh}L${c.x + c.nave / 2} ${B - c.nh - 24}L${tx} ${B - c.nh - 8}" fill="#efe8da"/><path d="M${tx} ${B}V${B - c.th}L${nx} ${ny}L${tx + c.tw} ${B - c.th}V${B}" fill="#efe8da"/>`;
-  p += `<path d="M${tx + 9} ${B - c.th + 56}v-16a5 5 0 0 1 10 0v16M${tx + c.tw - 19} ${B - c.th + 56}v-16a5 5 0 0 1 10 0v16M${c.x + 60} ${B}v-34a14 14 0 0 1 28 0v34"/>`;
-  p += `<path d="M${nx - 17} ${ny - 2}q17 8 34 0M${nx - 15} ${ny - 4}q15-6 30 0M${nx + 4} ${ny - 6}l2-12q4-6 10-4l12-6M${nx + 2} ${ny - 18}q-6 4-2 10"/>`;
-  const t = v.tree;
-  p += `<path d="M${t.x - 5} ${B}V${B - 60}M${t.x + 5} ${B}V${B - 60}M${t.x} ${B - 60}l-26-22M${t.x} ${B - 64}l24-26"/><path d="M${t.x - 110} ${B - 80}c-20-30 10-60 40-50 0-30 40-45 62-25 20-25 70-15 70 15 34-6 52 30 30 52 18 24-6 48-34 40-10 18-44 20-58 6-24 14-66 8-74-12-20 6-44-6-36-26z" fill="#efe8da"/>`;
-  p += `<path d="M0 ${B}H${Uw}"/>`;
-  [[1040, 60], [1120, 48], [1090, 74]].forEach(([a, b]) => p += `<path d="M${a} ${b}q7-6 14 0q7-6 14 0"/>`);
-  $('#skyline').innerHTML = `<svg viewBox="0 0 ${Uw} ${B}" preserveAspectRatio="xMidYMax slice" style="height:clamp(140px,18vw,250px)"><g fill="none" stroke="${A}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
-}
 
 /* vídeo de portada: el de turismo del Ayuntamiento, en YouTube. Mientras carga (o si no carga) se ve el pueblo dibujado */
 const VIDEO = 'JgHW37axrEw', VSTART = 16;
