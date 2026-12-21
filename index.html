@@ -637,8 +637,7 @@ const ART = {
   brasa: scene('<path d="M40 250h250M40 262h250" stroke="' + G2 + '"/><path d="M60 250l-20 80M100 250l-14 80M140 250l-8 80M180 250v80M220 250l8 80M260 250l14 80"/><path d="M110 236c4-26 40-34 70-24 26 8 34 30 10 36-30 8-76 10-80-12z"/><path d="M128 230c14-8 36-8 52 0"/><path d="M90 330c10-30 30-40 26-70 18 20 20 40 14 60 10-12 14-26 10-40 22 22 26 40 20 56M190 330c8-24 24-34 22-56 14 16 16 34 12 50"/><path d="M160 150c-10-20 10-30 0-52M180 160c-8-18 8-26 0-44" stroke-opacity=".5"/>', '#4a2410'),
   principales: scene('<ellipse cx="165" cy="196" rx="120" ry="120"/><path d="M95 196c0-40 32-62 70-62s70 22 70 62" /><path d="M95 196h140"/><path d="M110 196c4-24 26-40 55-40s51 16 55 40"/><path d="M150 140v-16M180 140v-16M165 136v-22" stroke="' + G2 + '"/><path d="M78 300c26 16 148 16 174 0"/><path d="M40 360c40-10 60 6 90-4s50 8 80 0 50 6 80 0" stroke-opacity=".45"/>', '#33240f'),
   postres: scene('<path d="M165 110l18 38 42 6-30 29 7 42-37-20-37 20 7-42-30-29 42-6z" stroke="' + G2 + '"/><circle cx="165" cy="176" r="96"/><circle cx="165" cy="176" r="122" stroke-opacity=".5"/><path d="M130 300c10-12 60-12 70 0M118 316h94" /><path d="M120 340c14 8 76 8 90 0" stroke-opacity=".5"/>', '#3a2a14'),
-  baguet: scene('<path d="M58 262c-14-30 10-60 50-80l120-64c40-20 74-14 84 6 10 22-10 48-48 68l-122 66c-40 22-74 24-84 4z" stroke="' + G2 + '"/><path d="M110 214l26 18M150 192l26 18M190 170l26 18M230 148l26 18"/><path d="M60 330h210M90 352h150" stroke-opacity=".4"/>', '#3b2813'),
-  degustacion: scene('<circle cx="165" cy="190" r="104"/><circle cx="165" cy="190" r="70" stroke="' + G2 + '"/><path d="M46 110v170M38 110v40c0 10 16 10 16 0v-40M284 110c-14 10-18 40-14 70h14v100"/><path d="M140 186c8-10 22-10 30 0 8-10 22-10 28 2"/><circle cx="165" cy="206" r="6"/><path d="M40 370h250" stroke-opacity=".4"/>', '#2e2412')};
+  baguet: scene('<path d="M58 262c-14-30 10-60 50-80l120-64c40-20 74-14 84 6 10 22-10 48-48 68l-122 66c-40 22-74 24-84 4z" stroke="' + G2 + '"/><path d="M110 214l26 18M150 192l26 18M190 170l26 18M230 148l26 18"/><path d="M60 330h210M90 352h150" stroke-opacity=".4"/>', '#3b2813')};
 
 /* datos */
 const MENU = [
@@ -646,7 +645,7 @@ const MENU = [
   ['Raciones', 'Jamón', 11], ['Raciones', 'Queso', 9], ['Raciones', 'Lomo a la pimienta', 9], ['Raciones', 'Presa', 12], ['Raciones', 'Carrillada', 11], ['Raciones', 'Magro con tomate', 9], ['Raciones', 'Crema de verduras', 5], ['Raciones', 'Consomé', 5], ['Raciones', 'Ensalada mixta', 6], ['Raciones', 'Ensalada de rulo de cabra', 9], ['Raciones', 'Chipirones a la plancha', 11], ['Raciones', 'Calamares', 9], ['Raciones', 'Chocos fritos', 9], ['Raciones', 'Fritura variada', 15], ['Raciones', 'Croquetas caseras de jamón', 9], ['Raciones', 'Tortilla de espárragos', 7], ['Raciones', 'Cazuela', 5, 'cocido, alubias, lentejas o patatas'], ['Raciones', 'Patatas fritas', 3.5], ['Raciones', 'Tomate del pueblo', 4, 'en temporada']
 ].map(([c, n, p, d]) => ({ c, n, p, d }));
 const euro = p => p.toLocaleString('es-ES', { minimumFractionDigits: p % 1 ? 2 : 0 }) + ' €';
-const CATS = [['Baguet', 'baguet'], ['Raciones', 'entrantes'], ['Menú degustación', 'degustacion']];
+const CATS = [['Baguet', 'baguet'], ['Raciones', 'entrantes']];
 
 const SEASONS = {
   primavera: { n: 'Primavera', come: [['Espárrago triguero', 'cogido en el campo'], ['Criadillas de tierra', 'solo unas semanas'], ['Cordero merino', 'pastores de la sierra'], ['Habas tiernas', 'huerta de Julián']], go: [['Cardillos', 'hasta abril'], ['Naranja', 'de los patios']], menu: 'Primavera en la sierra', steps: ['Espárragos trigueros a la brasa, yema curada', 'Criadillas de tierra con huevo de corral', 'Habitas, menta y jamón de bellota', 'Cordero merino, ajos tiernos', 'Repápalos, fresas y leche de oveja'], price: 62 },
@@ -659,7 +658,7 @@ let sOn = nowSeason;
 
 /* tarjetas de la carta */
 const pad2 = n => String(n).padStart(2, '0');
-$('#cats').innerHTML = CATS.map(([c, k]) => { const n = MENU.filter(d => d.c === c).length; return `<button class="cat" type="button" data-open="${c}">${ART[k]}<i>${pad2(CATS.findIndex(x => x[0] === c) + 1)}</i><span><b>${c}</b><small>${n ? n + ' platos' : SEASONS[nowSeason].steps.length + ' pasos'}</small></span></button>`; }).join('');
+$('#cats').innerHTML = CATS.map(([c, k]) => { const n = MENU.filter(d => d.c === c).length; return `<button class="cat" type="button" data-open="${c}">${ART[k]}<i>${pad2(CATS.findIndex(x => x[0] === c) + 1)}</i><span><b>${c}</b><small>${n} platos</small></span></button>`; }).join('');
 const slide = d => { const t = $('#cats'), w = t.querySelector('.cat').offsetWidth + 16; t.scrollBy({ left: d * w, behavior: still ? 'auto' : 'smooth' }); };
 $('#cPrev').onclick = () => slide(-1); $('#cNext').onclick = () => slide(1);
 $('#cats').addEventListener('keydown', e => { if (e.key === 'ArrowRight') slide(1); if (e.key === 'ArrowLeft') slide(-1); });
@@ -667,14 +666,13 @@ $('#cats').addEventListener('keydown', e => { if (e.key === 'ArrowRight') slide(
 /* panel de carta */
 const sheet = $('#sheet'); let cOn = 'Raciones', lastFocus = null;
 const drawMenu = () => {
-  const tabs = CATS.map(c => c[0]).filter(c => c !== 'Menú degustación');
+  const tabs = CATS.map(c => c[0]);
   $('#mtabs').innerHTML = tabs.map(c => `<button role="tab" type="button" aria-selected="${c === cOn}" data-c="${c}">${c}</button>`).join('');
   const list = MENU.filter(d => d.c === cOn);
   $('#dishes').innerHTML = list.length ? list.map(d => `<article class="dish"><div class="h"><h4>${d.n}${d.d ? `<small>${d.d}</small>` : ''}</h4><span class="pr">${euro(d.p)}</span></div></article>`).join('')
     : '<p class="empty">No hay platos en esta parte.</p>';
 };
 const openMenu = (c, filt) => {
-  if (c === 'Menú degustación') { location.hash = 'temporada'; return; }
   cOn = c; lastFocus = document.activeElement; 
   drawMenu(); sheet.classList.add('on'); document.body.style.overflow = 'hidden'; $('.x').focus();
 };
@@ -734,8 +732,7 @@ const drawSeason = () => {
   $('#stabs').innerHTML = Object.entries(SEASONS).map(([k, s]) => `<button role="tab" type="button" aria-selected="${k === sOn}" data-s="${k}">${s.n}${k === nowSeason ? ' · ahora' : ''}</button>`).join('');
   const s = SEASONS[sOn], li = a => a.map(([x, y]) => `<li><span>${x}</span><small>${y}</small></li>`).join('');
   $('#season').innerHTML = `<div class="sbox"><h3>Llega</h3><ul>${li(s.come)}</ul></div>
-    <div class="sbox"><h3>Se despide</h3><ul>${li(s.go)}</ul>${sOn === nowSeason ? `<span class="tag">Último fin de semana con ${s.go[0][0].toLowerCase()}</span>` : ''}</div>
-    <div class="sbox menu"><h3>Menú «${s.menu}»</h3><ol>${s.steps.map(x => `<li>${x}</li>`).join('')}</ol><div class="price"><b>${s.price} €</b><span>por persona · maridaje de la Ribera del Guadiana, 28 €</span></div><a class="btn" href="#reservar">Reservar este menú</a></div>`;
+    <div class="sbox"><h3>Se despide</h3><ul>${li(s.go)}</ul>${sOn === nowSeason ? `<span class="tag">Último fin de semana con ${s.go[0][0].toLowerCase()}</span>` : ''}</div>`;
 };
 drawSeason();
 $('#stabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { sOn = b.dataset.s; drawSeason(); } });
