@@ -390,7 +390,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
       </div>
       <div class="panel">
         <h3>Déjanos tu petición</h3>
-        <p>Rellena los datos y llámanos, o envíanoslos cuando activemos las reservas online.</p>
+        <p>Rellena los datos y te llamamos para confirmar la mesa.</p>
         <form id="rf" novalidate>
           <div class="row">
             <label for="rDate">Día<input type="date" id="rDate"></label>
@@ -401,6 +401,9 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
             <label for="rName">Nombre<input id="rName" autocomplete="name"></label>
             <label for="rTel">Teléfono<input id="rTel" type="tel" autocomplete="tel"></label>
           </div>
+          <label for="rMail">Correo (opcional)<input id="rMail" type="email" autocomplete="email"></label>
+          <label for="rNotes">Comentarios (opcional)<textarea id="rNotes" placeholder="Terraza, una trona, alguna alergia…"></textarea></label>
+          <input type="text" id="rHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <button class="btn" type="submit">Pedir la mesa</button>
           <div id="rOk" aria-live="polite"></div>
         </form>
@@ -458,10 +461,10 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* CONTACTO: pon aquí el WhatsApp del restaurante (con prefijo, sin espacios ni +), por ejemplo '34600111222'.
-   Mientras esté vacío, los formularios solo enseñan un aviso y no envían nada. */
-const WHATSAPP = '';
-const send = txt => { if (!WHATSAPP) return false; location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt); return true; };
+/* RESERVAS: las peticiones de mesa llegan a este correo a través de FormSubmit (formsubmit.co).
+   La primera vez, FormSubmit manda un correo de activación a esta dirección: hay que pulsar "Activate".
+   Después, FormSubmit da un código alias que se puede poner aquí en lugar del correo para no mostrarlo en la web. */
+const RESERVAS = '';
 
 /* cabecera opaca al bajar */
 const top = $('#top'); const onScroll = () => top.classList.toggle('solid', scrollY > 40); addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -627,13 +630,29 @@ drawSlots();
 rDate.addEventListener('change', drawSlots);
 $('#slots').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { slot = b.dataset.t; drawSlots(); } });
 const fmt = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }); };
-$('#rf').addEventListener('submit', e => {
+$('#rf').addEventListener('submit', async e => {
   e.preventDefault();
-  const name = $('#rName').value.trim(), tel = $('#rTel').value.trim();
+  const name = $('#rName').value.trim(), tel = $('#rTel').value.trim(), mail = $('#rMail').value.trim(), notes = $('#rNotes').value.trim();
   const miss = [!rDate.value && 'el día', !slot && 'la hora', !name && 'tu nombre', !tel && 'un teléfono'].filter(Boolean);
   if (miss.length) { $('#rOk').innerHTML = `<div class="ok bad"><b>Falta ${miss.join(', ')}</b>Complétalo y vuelve a pulsar.</div>`; return; }
-  const sent = send(`Hola, quiero reservar mesa en Bar Rubio.\nDía: ${fmt(rDate.value)}\nHora: ${slot}\nPersonas: ${$('#rPeople').value}\nNombre: ${name}\nTeléfono: ${tel}`);
-  $('#rOk').innerHTML = `<div class="ok"><b>Mesa para ${esc($('#rPeople').value)}, ${esc(fmt(rDate.value))} a las ${esc(slot)}</b>${sent ? 'Te abrimos WhatsApp con la petición escrita: solo tienes que enviarla.' : 'Las reservas online aún no están activas: llámanos al <a href="tel:+34924878174">924 878 174</a> y te la guardamos.'}</div>`;
+  if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { $('#rOk').innerHTML = '<div class="ok bad"><b>Revisa el correo</b>Parece que no está bien escrito. También puedes dejarlo vacío.</div>'; return; }
+  if ($('#rHoney').value) return;
+  const btn = $('#rf button[type=submit]'), dia = fmt(rDate.value), gente = $('#rPeople').value;
+  btn.disabled = true; btn.textContent = 'Enviando…'; $('#rOk').innerHTML = '';
+  const data = { _subject: `Reserva Bar Rubio: ${dia}, ${slot}, ${gente} personas`, _template: 'table', _captcha: 'false',
+    'Día': dia, 'Hora': slot, 'Personas': gente, 'Nombre': name, 'Teléfono': tel, 'Correo': mail || '(no lo ha dejado)', 'Comentarios': notes || '(ninguno)' };
+  if (mail) data._replyto = mail;
+  let ok = false;
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + RESERVAS, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    ok = r.ok && String(j.success) === 'true';
+  } catch (err) { ok = false; }
+  btn.disabled = false; btn.textContent = 'Pedir la mesa';
+  $('#rOk').innerHTML = ok
+    ? `<div class="ok"><b>Petición enviada: mesa para ${esc(gente)}, ${esc(dia)} a las ${esc(slot)}</b>Te llamaremos al ${esc(tel)} para confirmarla. Hasta entonces la mesa no está confirmada.</div>`
+    : '<div class="ok bad"><b>No se ha podido enviar la petición</b>Llámanos al <a href="tel:+34924878174">924 878 174</a> y te guardamos la mesa.</div>';
+  if (ok) { $('#rf').reset(); rDate.value = firstOpen(); slot = ''; drawSlots(); }
 });
 }
 </script>
