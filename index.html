@@ -139,7 +139,8 @@ header.top.solid{background:rgba(11,10,8,.84);backdrop-filter:blur(14px);-webkit
 .tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#16130d}
 .fl{display:inline-flex;align-items:center;gap:8px}
 .fl input{accent-color:var(--gold);width:17px;height:17px}
-.dish{padding:26px 0;border-bottom:1px solid var(--line);display:grid;gap:12px}
+.dish h4 small{display:block;font:15px Figtree,sans-serif;color:var(--soft);margin-top:6px}
+.dish{padding:20px 0;border-bottom:1px solid var(--line);display:grid;gap:12px}
 .dish .h{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .dish h4{margin:0;font:400 30px/1.05 "Libre Caslon Condensed",serif}
 .dish .pr{font:400 26px "Libre Caslon Condensed",serif;color:var(--gold2);white-space:nowrap}
@@ -325,7 +326,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
       <p class="lead">El recetario del pueblo, llevado a la vanguardia: fermentos, maduraciones y técnica de precisión sobre producto de la dehesa y fuego de encina.</p>
     </div>
     <span class="coord l">Campiña Sur</span><span class="coord r">Fuente del Arco · Badajoz</span>
-    <div class="cta"><a class="btn" href="#reservar">Reservar mesa</a><button class="btn line" type="button" data-open="Para empezar">Ver carta</button></div>
+    <div class="cta"><a class="btn" href="#reservar">Reservar mesa</a><button class="btn line" type="button" data-open="Raciones">Ver carta</button></div>
   </div>
 </section>
 
@@ -353,8 +354,8 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 <section class="band" id="carta">
   <div class="wrap">
     <div class="shead">
-      <div><p class="eye">Nº 02 · La carta</p><h2>Nuestra carta</h2><p class="sub">Cada plato tiene su raíz, la receta que se hacía aquí, y su giro, lo que le hemos añadido nosotros.</p></div>
-      <div class="acts"><button class="btn" type="button" data-open="Para empezar">Ver carta completa</button><button class="btn line" type="button" data-open="Para empezar" data-filter="1">Alérgenos</button></div>
+      <div><p class="eye">Nº 02 · La carta</p><h2>Nuestra carta</h2><p class="sub">Baguettes recién hechas y raciones para compartir en la mesa, con producto del pueblo.</p></div>
+      <div class="acts"><button class="btn" type="button" data-open="Raciones">Ver carta completa</button><button class="btn line" type="button" data-open="Baguet">Baguettes</button></div>
     </div>
     <div class="cats" id="cats" tabindex="0" aria-label="Partes de la carta"></div>
     <div class="cnav"><button type="button" id="cPrev" aria-label="Anterior">←</button><button type="button" id="cNext" aria-label="Siguiente">→</button></div>
@@ -508,8 +509,7 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
   <div class="pn">
     <header><h3 id="shT">La carta</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></header>
     <div class="tabs" role="tablist" id="mtabs"></div>
-    <div class="tabs"><label class="fl"><input type="checkbox" id="fGluten">Sin gluten</label><label class="fl"><input type="checkbox" id="fVeg">Vegetariano</label></div>
-    <div id="dishes"></div>
+        <div id="dishes"></div>
     <p class="hint" style="margin-top:20px">Alérgenos: pregúntanos siempre. Adaptamos lo que podemos y te decimos con sinceridad lo que no.</p>
   </div>
 </div>
@@ -637,25 +637,16 @@ const ART = {
   brasa: scene('<path d="M40 250h250M40 262h250" stroke="' + G2 + '"/><path d="M60 250l-20 80M100 250l-14 80M140 250l-8 80M180 250v80M220 250l8 80M260 250l14 80"/><path d="M110 236c4-26 40-34 70-24 26 8 34 30 10 36-30 8-76 10-80-12z"/><path d="M128 230c14-8 36-8 52 0"/><path d="M90 330c10-30 30-40 26-70 18 20 20 40 14 60 10-12 14-26 10-40 22 22 26 40 20 56M190 330c8-24 24-34 22-56 14 16 16 34 12 50"/><path d="M160 150c-10-20 10-30 0-52M180 160c-8-18 8-26 0-44" stroke-opacity=".5"/>', '#4a2410'),
   principales: scene('<ellipse cx="165" cy="196" rx="120" ry="120"/><path d="M95 196c0-40 32-62 70-62s70 22 70 62" /><path d="M95 196h140"/><path d="M110 196c4-24 26-40 55-40s51 16 55 40"/><path d="M150 140v-16M180 140v-16M165 136v-22" stroke="' + G2 + '"/><path d="M78 300c26 16 148 16 174 0"/><path d="M40 360c40-10 60 6 90-4s50 8 80 0 50 6 80 0" stroke-opacity=".45"/>', '#33240f'),
   postres: scene('<path d="M165 110l18 38 42 6-30 29 7 42-37-20-37 20 7-42-30-29 42-6z" stroke="' + G2 + '"/><circle cx="165" cy="176" r="96"/><circle cx="165" cy="176" r="122" stroke-opacity=".5"/><path d="M130 300c10-12 60-12 70 0M118 316h94" /><path d="M120 340c14 8 76 8 90 0" stroke-opacity=".5"/>', '#3a2a14'),
+  baguet: scene('<path d="M58 262c-14-30 10-60 50-80l120-64c40-20 74-14 84 6 10 22-10 48-48 68l-122 66c-40 22-74 24-84 4z" stroke="' + G2 + '"/><path d="M110 214l26 18M150 192l26 18M190 170l26 18M230 148l26 18"/><path d="M60 330h210M90 352h150" stroke-opacity=".4"/>', '#3b2813'),
   degustacion: scene('<circle cx="165" cy="190" r="104"/><circle cx="165" cy="190" r="70" stroke="' + G2 + '"/><path d="M46 110v170M38 110v40c0 10 16 10 16 0v-40M284 110c-14 10-18 40-14 70h14v100"/><path d="M140 186c8-10 22-10 30 0 8-10 22-10 28 2"/><circle cx="165" cy="206" r="6"/><path d="M40 370h250" stroke-opacity=".4"/>', '#2e2412')};
 
 /* datos */
 const MENU = [
-  { c: 'Para empezar', n: 'Migas extremeñas', r: 'Migas de pan con ajo, pimentón y torreznos, como en el campo.', g: 'Migas en tres texturas (crujiente, al humo y aire de pan tostado), torrezno lacado en garum de ibérico, uva fermentada y yema curada en sal.', p: 14, a: ['gluten', 'huevo', 'sulfitos'] },
-  { c: 'Para empezar', n: 'Gazpacho extremeño', r: 'El gazpacho de pan, tomate y aceite de las tardes de verano.', g: 'Gazpacho clarificado de tomate fermentado, granizado de pepino al nitrógeno y esferas de aceite de la almazara.', p: 11, a: ['gluten'], veg: 1 },
-  { c: 'Para empezar', n: 'Zorongollo', r: 'Ensalada de pimientos asados con tomate y ajo.', g: 'Pimientos asados en brasa de encina y madurados en su jugo, tomate deshidratado, yema de codorniz y aceite de humo de encina.', p: 12, a: ['huevo'], veg: 1 },
-  { c: 'Para empezar', n: 'Torta de oveja', r: 'Queso de oveja cremoso, abierto por arriba y a cucharadas.', g: 'Espuma caliente de torta de oveja, membrillo fermentado con koji y cristal de pan de bellota.', p: 16, a: ['lácteos', 'gluten'], veg: 1 },
-  { c: 'Para empezar', n: 'Ibérico de bellota', r: 'Jamón cortado a cuchillo, como en la matanza.', g: 'Jamón, lomo y chorizo de la dehesa, con regañás de aceite de oliva.', p: 22, a: ['gluten'] },
-  { c: 'De la brasa', n: 'Caldereta de cordero', r: 'El guiso de cordero de las fiestas, con pimiento y vino.', g: 'Paletilla de merino madurada 14 días, 24 horas a 64 °C y glaseada en brasa de encina; jugo de caldereta con hígado ahumado y patata a la sal.', p: 28, a: ['sulfitos'] },
-  { c: 'De la brasa', n: 'Prueba de cerdo', r: 'Carne de la matanza frita con ajo y pimentón.', g: 'Presa ibérica de bellota a la brasa, aceite de pimentón de la Vera y calabaza asada en ceniza.', p: 26, a: [] },
-  { c: 'De la brasa', n: 'Secreto de la dehesa', r: 'El corte del ibérico que se hacía en la lumbre.', g: 'Secreto ibérico pincelado con garum de la casa, chalotas en ceniza y mojo de pimentón fermentado.', p: 24, a: [] },
-  { c: 'Principales', n: 'Tencas fritas', r: 'Las tencas de las charcas, fritas y crujientes.', g: 'Tenca en escabeche tibio de naranja, encurtidos de temporada y hojas amargas.', p: 23, a: ['pescado', 'sulfitos'] },
-  { c: 'Principales', n: 'Garbanzos con cardillos', r: 'El potaje de los cardillos que se cogen en el campo.', g: 'Garbanzos melosos, cardillos encurtidos, caldo tostado con miso de garbanzo de la casa y huevo a 63 °C.', p: 19, a: ['huevo'], veg: 1 },
-  { c: 'Principales', n: 'Bacalao con zorongollo', r: 'El bacalao de los viernes con pimientos de la huerta.', g: 'Lomo confitado en aceite de la almazara, pil pil de pimiento asado.', p: 25, a: ['pescado'] },
-  { c: 'Postres', n: 'Perrunillas', r: 'Las pastas de manteca de las bodas y los bautizos.', g: 'Perrunilla tibia recién horneada, helado de leche de oveja al nitrógeno y polvo de canela tostada.', p: 8, a: ['gluten', 'huevo', 'lácteos'], veg: 1 },
-  { c: 'Postres', n: 'Repápalos', r: 'Buñuelos de pan en leche con canela y limón.', g: 'Repápalos esponjosos, leche de canela infusionada en frío y helado de bellota al nitrógeno.', p: 9, a: ['gluten', 'lácteos', 'huevo', 'frutos de cáscara'], veg: 1 },
-  { c: 'Postres', n: 'Técula mécula', r: 'La tarta de almendra y yema de la tradición extremeña.', g: 'En lámina crujiente, crema de yema a baja temperatura y helado de aceite de oliva con naranja fermentada.', p: 9, a: ['frutos de cáscara', 'huevo', 'gluten'], veg: 1 }];
-const CATS = [['Para empezar', 'entrantes'], ['De la brasa', 'brasa'], ['Principales', 'principales'], ['Postres', 'postres'], ['Menú degustación', 'degustacion']];
+  ['Baguet', 'Jamón', 4], ['Baguet', 'Serranito', 5], ['Baguet', 'Lomo con tomate', 4], ['Baguet', 'Lomo con jamón', 4.5], ['Baguet', 'Lomo con queso', 4.5], ['Baguet', 'Lomo con bacon', 4.5], ['Baguet', 'Bacon con queso', 4], ['Baguet', 'Anchoas con queso', 4], ['Baguet', 'Melva con pimientos', 4], ['Baguet', 'Vegetal', 4], ['Baguet', 'Pan de la casa', 4.5], ['Baguet', 'Tortilla de jamón', 4], ['Baguet', 'Hamburguesa Rubio', 4.5], ['Baguet', 'Montado de lomo', 3],
+  ['Raciones', 'Jamón', 11], ['Raciones', 'Queso', 9], ['Raciones', 'Lomo a la pimienta', 9], ['Raciones', 'Presa', 12], ['Raciones', 'Carrillada', 11], ['Raciones', 'Magro con tomate', 9], ['Raciones', 'Crema de verduras', 5], ['Raciones', 'Consomé', 5], ['Raciones', 'Ensalada mixta', 6], ['Raciones', 'Ensalada de rulo de cabra', 9], ['Raciones', 'Chipirones a la plancha', 11], ['Raciones', 'Calamares', 9], ['Raciones', 'Chocos fritos', 9], ['Raciones', 'Fritura variada', 15], ['Raciones', 'Croquetas caseras de jamón', 9], ['Raciones', 'Tortilla de espárragos', 7], ['Raciones', 'Cazuela', 5, 'cocido, alubias, lentejas o patatas'], ['Raciones', 'Patatas fritas', 3.5], ['Raciones', 'Tomate del pueblo', 4, 'en temporada']
+].map(([c, n, p, d]) => ({ c, n, p, d }));
+const euro = p => p.toLocaleString('es-ES', { minimumFractionDigits: p % 1 ? 2 : 0 }) + ' €';
+const CATS = [['Baguet', 'baguet'], ['Raciones', 'entrantes'], ['Menú degustación', 'degustacion']];
 
 const SEASONS = {
   primavera: { n: 'Primavera', come: [['Espárrago triguero', 'cogido en el campo'], ['Criadillas de tierra', 'solo unas semanas'], ['Cordero merino', 'pastores de la sierra'], ['Habas tiernas', 'huerta de Julián']], go: [['Cardillos', 'hasta abril'], ['Naranja', 'de los patios']], menu: 'Primavera en la sierra', steps: ['Espárragos trigueros a la brasa, yema curada', 'Criadillas de tierra con huevo de corral', 'Habitas, menta y jamón de bellota', 'Cordero merino, ajos tiernos', 'Repápalos, fresas y leche de oveja'], price: 62 },
@@ -674,26 +665,22 @@ $('#cPrev').onclick = () => slide(-1); $('#cNext').onclick = () => slide(1);
 $('#cats').addEventListener('keydown', e => { if (e.key === 'ArrowRight') slide(1); if (e.key === 'ArrowLeft') slide(-1); });
 
 /* panel de carta */
-const sheet = $('#sheet'); let cOn = 'Para empezar', lastFocus = null;
+const sheet = $('#sheet'); let cOn = 'Raciones', lastFocus = null;
 const drawMenu = () => {
   const tabs = CATS.map(c => c[0]).filter(c => c !== 'Menú degustación');
   $('#mtabs').innerHTML = tabs.map(c => `<button role="tab" type="button" aria-selected="${c === cOn}" data-c="${c}">${c}</button>`).join('');
-  const sg = $('#fGluten').checked, vg = $('#fVeg').checked;
-  const list = MENU.filter(d => d.c === cOn && (!sg || !d.a.includes('gluten')) && (!vg || d.veg));
-  $('#dishes').innerHTML = list.length ? list.map(d => `<article class="dish"><div class="h"><h4>${d.n}</h4><span class="pr">${d.p} €</span></div>
-    <div class="rg"><b>De siempre</b><span>${d.r}</span><b class="gb">Nuestro giro</b><span class="g">${d.g}</span></div>
-    <div class="al">${d.veg ? '<span class="ok">Vegetariano</span>' : ''}${!d.a.includes('gluten') ? '<span class="ok">Sin gluten</span>' : ''}${d.a.map(x => `<span>${x}</span>`).join('')}</div></article>`).join('')
-    : '<p class="empty">No hay platos de esta parte con esos filtros. Pregúntanos: muchas veces lo adaptamos.</p>';
+  const list = MENU.filter(d => d.c === cOn);
+  $('#dishes').innerHTML = list.length ? list.map(d => `<article class="dish"><div class="h"><h4>${d.n}${d.d ? `<small>${d.d}</small>` : ''}</h4><span class="pr">${euro(d.p)}</span></div></article>`).join('')
+    : '<p class="empty">No hay platos en esta parte.</p>';
 };
 const openMenu = (c, filt) => {
   if (c === 'Menú degustación') { location.hash = 'temporada'; return; }
-  cOn = c; lastFocus = document.activeElement; if (filt) $('#fGluten').checked = true;
+  cOn = c; lastFocus = document.activeElement; 
   drawMenu(); sheet.classList.add('on'); document.body.style.overflow = 'hidden'; $('.x').focus();
 };
 const closeMenu = () => { sheet.classList.remove('on'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
 document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) openMenu(o.dataset.open, o.dataset.filter); if (e.target.closest('[data-close]')) closeMenu(); const t = e.target.closest('#mtabs [data-c]'); if (t) { cOn = t.dataset.c; drawMenu(); } });
 addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('on')) closeMenu(); });
-$('#fGluten').addEventListener('change', drawMenu); $('#fVeg').addEventListener('change', drawMenu);
 drawMenu();
 
 /* el cuaderno de la abuela */
@@ -715,7 +702,7 @@ const drawRec = () => {
   $('#rtabs').innerHTML = RECETAS.map((r, i) => `<button role="tab" type="button" aria-selected="${i === recOn}" data-r="${i}">${r.k}</button>`).join('');
   const r = RECETAS[recOn];
   $('#hoja').innerHTML = `<h3>${r.t}</h3><p class="de">${r.de}</p><ul>${r.ing.map(x => `<li>${x}</li>`).join('')}</ul><p class="paso">${r.paso}</p><span class="ojo">${r.ojo}</span>`;
-  $('#giro').innerHTML = `<p class="eye">Lo que hacemos nosotros</p><h3>${r.p}</h3><p>${r.giro}</p><dl><dt>Se queda</dt><dd>${r.queda}</dd><dt>Cambia</dt><dd>${r.cambia}</dd></dl><p class="cita">“Si un plato de la abuela no mejora, se queda como estaba.”</p><p style="margin-top:22px"><button class="arrow" type="button" data-open="${MENU.find(d => d.n === r.p).c}">Verlo en la carta</button></p>`;
+  $('#giro').innerHTML = `<p class="eye">Lo que hacemos nosotros</p><h3>${r.p}</h3><p>${r.giro}</p><dl><dt>Se queda</dt><dd>${r.queda}</dd><dt>Cambia</dt><dd>${r.cambia}</dd></dl><p class="cita">“Si un plato de la abuela no mejora, se queda como estaba.”</p><p style="margin-top:22px"><button class="arrow" type="button" data-open="Raciones">Ver la carta</button></p>`;
 };
 drawRec();
 $('#rtabs').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { recOn = +b.dataset.r; drawRec(); } });
