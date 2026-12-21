@@ -11,7 +11,4 @@ Web en vivo: https://nexobalance.github.io/la-encina/
 ## Qué cambiar
 - **Carta y precios**: lista `MENU` en `index.html` (parte, nombre, precio y nota opcional).
 - **Horario**: lista `HOURS` (días, horas para pedir mesa y texto del horario).
-- **Reservas por correo**: el formulario de mesa envía cada petición por correo.
-  - Recomendado: consigue una clave gratis en web3forms.com (poniendo el correo donde quieres recibir las reservas) y ponla en `WEB3FORMS_KEY` en `index.html`. Así el correo no se ve en la web.
-  - Sin clave, se usa FormSubmit con el correo de `RESERVAS` (la primera petición manda un correo de activación: hay que pulsar «Activate»).
-  - Si el servicio no responde en 15 segundos, la web pide al cliente que llame por teléfono.
+- **Reservas por WhatsApp**: en `index.html`, busca `const WHATSAPP = ''` y pon el número con prefijo de país, sin espacios ni + (por ejemplo `34600111222`). El cliente elige día, hora, personas y nombre, ve el mensaje «Hola, quería reservar una mesa…» y lo envía por WhatsApp. Mientras el número esté vacío, el botón llama al teléfono del bar.

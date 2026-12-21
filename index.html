@@ -165,6 +165,12 @@ header.top.solid{background:rgba(11,10,8,.84);backdrop-filter:blur(14px);-webkit
 .serv p{color:var(--tsoft);font-size:15.5px}
 @media(max-width:900px){.serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.serv{grid-template-columns:minmax(0,1fr)}}
+.chat{background:#0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='4' cy='4' r='1' fill='%23ffffff' fill-opacity='.04'/%3E%3C/svg%3E");border-radius:16px;padding:18px 16px;display:flex;justify-content:flex-end}
+.burbuja{position:relative;max-width:88%;background:#005c4b;color:#e9edef;padding:10px 14px 22px;border-radius:12px 0 12px 12px;font-size:15.5px;line-height:1.45;white-space:pre-line}
+.burbuja::before{content:"";position:absolute;right:-8px;top:0;border:8px solid transparent;border-top-color:#005c4b;border-left-color:#005c4b;border-right:0}
+.burbuja::after{content:"✓✓";position:absolute;right:10px;bottom:4px;font-size:11px;color:#53bdeb;letter-spacing:-2px}
+.btn.wa{background:#25d366;color:#0b141a}.btn.wa:hover{background:#3fe07c}
+.btn.wa svg{width:20px;height:20px}
 .tel{display:block;font:400 clamp(48px,5.6vw,80px)/1 "Libre Caslon Condensed",serif;color:var(--gold2);text-decoration:none;margin:18px 0 8px}
 .tel:hover{color:var(--gold)}
 .go{display:grid;gap:12px;margin-top:22px}
@@ -389,23 +395,18 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
         <div class="go"><a class="btn" href="tel:+34924878174">Llamar ahora</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Bar+Rubio+Calle+Constituci%C3%B3n+3+Fuente+del+Arco" target="_blank" rel="noopener">Cómo llegar</a></div>
       </div>
       <div class="panel">
-        <h3>Déjanos tu petición</h3>
-        <p>Rellena los datos y te llamamos para confirmar la mesa.</p>
+        <h3>Escríbenos por WhatsApp</h3>
+        <p>Elige día, hora y personas: te dejamos el mensaje escrito para enviarlo.</p>
         <form id="rf" novalidate>
           <div class="row">
             <label for="rDate">Día<input type="date" id="rDate"></label>
             <label for="rPeople">Personas<select id="rPeople"></select></label>
           </div>
           <div><label style="margin-bottom:8px">Hora</label><div class="slots" id="slots"></div></div>
-          <div class="row">
-            <label for="rName">Nombre<input id="rName" autocomplete="name"></label>
-            <label for="rTel">Teléfono<input id="rTel" type="tel" autocomplete="tel"></label>
-          </div>
-          <label for="rMail">Correo (opcional)<input id="rMail" type="email" autocomplete="email"></label>
-          <label for="rNotes">Comentarios (opcional)<textarea id="rNotes" placeholder="Terraza, una trona, alguna alergia…"></textarea></label>
-          <input type="text" id="rHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-          <button class="btn" type="submit">Pedir la mesa</button>
-          <div id="rOk" aria-live="polite"></div>
+          <label for="rName">A nombre de<input id="rName" autocomplete="name" placeholder="Tu nombre"></label>
+          <div class="chat" aria-live="polite"><p class="burbuja" id="waMsg"></p></div>
+          <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar por WhatsApp</a>
+          <p class="hint" id="waHint">Se abrirá WhatsApp con el mensaje. Te contestamos para confirmar la mesa.</p>
         </form>
       </div>
     </div>
@@ -461,11 +462,9 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* RESERVAS: cada petición de mesa llega por correo.
-   - Con WEB3FORMS_KEY (la clave que da web3forms.com al poner el correo): se envía por Web3Forms y el correo no se ve en la web.
-   - Sin clave: se envía por FormSubmit a RESERVAS (la primera vez hay que pulsar "Activate" en el correo que llega). */
-const WEB3FORMS_KEY = '';
-const RESERVAS = '';
+/* RESERVAS POR WHATSAPP: número con prefijo de país, sin espacios ni + (por ejemplo '34600111222').
+   Mientras esté vacío, el botón llama por teléfono al bar en lugar de abrir WhatsApp. */
+const WHATSAPP = '';
 
 /* cabecera opaca al bajar */
 const top = $('#top'); const onScroll = () => top.classList.toggle('solid', scrollY > 40); addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -631,35 +630,24 @@ drawSlots();
 rDate.addEventListener('change', drawSlots);
 $('#slots').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { slot = b.dataset.t; drawSlots(); } });
 const fmt = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }); };
-$('#rf').addEventListener('submit', async e => {
-  e.preventDefault();
-  const name = $('#rName').value.trim(), tel = $('#rTel').value.trim(), mail = $('#rMail').value.trim(), notes = $('#rNotes').value.trim();
-  const miss = [!rDate.value && 'el día', !slot && 'la hora', !name && 'tu nombre', !tel && 'un teléfono'].filter(Boolean);
-  if (miss.length) { $('#rOk').innerHTML = `<div class="ok bad"><b>Falta ${miss.join(', ')}</b>Complétalo y vuelve a pulsar.</div>`; return; }
-  if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { $('#rOk').innerHTML = '<div class="ok bad"><b>Revisa el correo</b>Parece que no está bien escrito. También puedes dejarlo vacío.</div>'; return; }
-  if ($('#rHoney').value) return;
-  const btn = $('#rf button[type=submit]'), dia = fmt(rDate.value), gente = $('#rPeople').value;
-  btn.disabled = true; btn.textContent = 'Enviando…'; $('#rOk').innerHTML = '';
-  const data = { _subject: `Reserva Bar Rubio: ${dia}, ${slot}, ${gente} personas`, _template: 'table', _captcha: 'false',
-    'Día': dia, 'Hora': slot, 'Personas': gente, 'Nombre': name, 'Teléfono': tel, 'Correo': mail || '(no lo ha dejado)', 'Comentarios': notes || '(ninguno)' };
-  if (mail) data._replyto = mail;
-  let ok = false;
-  const fd = new FormData(); Object.entries(data).forEach(([k, v]) => fd.append(k, v));
-  const url = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/' + RESERVAS;
-  if (WEB3FORMS_KEY) { fd.append('access_key', WEB3FORMS_KEY); fd.append('subject', data._subject); fd.append('from_name', 'Web Bar Rubio'); if (mail) fd.append('replyto', mail); }
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
-  try {
-    const r = await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: fd, signal: ctl.signal });
-    const j = await r.json().catch(() => ({}));
-    ok = r.ok && String(j.success) === 'true';
-  } catch (err) { ok = false; }
-  clearTimeout(timer);
-  btn.disabled = false; btn.textContent = 'Pedir la mesa';
-  $('#rOk').innerHTML = ok
-    ? `<div class="ok"><b>Petición enviada: mesa para ${esc(gente)}, ${esc(dia)} a las ${esc(slot)}</b>Te llamaremos al ${esc(tel)} para confirmarla. Hasta entonces la mesa no está confirmada.</div>`
-    : '<div class="ok bad"><b>No se ha podido enviar la petición</b>Llámanos al <a href="tel:+34924878174">924 878 174</a> y te guardamos la mesa.</div>';
-  if (ok) { $('#rf').reset(); rDate.value = firstOpen(); slot = ''; drawSlots(); }
-});
+const waText = () => {
+  const n = +$('#rPeople').value, nombre = $('#rName').value.trim();
+  let t = `Hola, quería reservar una mesa para ${n} ${n === 1 ? 'persona' : 'personas'}`;
+  if (rDate.value) t += ` el ${fmt(rDate.value)}`;
+  t += slot ? ` a las ${slot}.` : '.';
+  if (nombre) t += ` A nombre de ${nombre}.`;
+  return t + ' ¡Gracias!';
+};
+const drawWa = () => {
+  const t = waText(); $('#waMsg').textContent = t;
+  const b = $('#waBtn');
+  if (WHATSAPP) { b.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t); }
+  else { b.href = 'tel:+34924878174'; b.removeAttribute('target'); b.lastChild.textContent = 'Llamar para reservar'; $('#waHint').textContent = 'La reserva por WhatsApp estará disponible muy pronto. Mientras tanto, llámanos al 924 878 174.'; }
+};
+['input', 'change'].forEach(ev => $('#rf').addEventListener(ev, drawWa));
+$('#slots').addEventListener('click', () => setTimeout(drawWa));
+$('#rf').addEventListener('submit', e => e.preventDefault());
+drawWa();
 }
 </script>
 
