@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nexobalance.github.io/la-encina/sitemap.xml
