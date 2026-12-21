@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Encina</title>
-<meta name="description" content="La Encina, restaurante de cocina innovadora en Fuente del Arco (Badajoz): recetario extremeño con técnica de vanguardia, fermentos, ibérico de la dehesa, brasa de leña de encina y menú de temporada. Reserva tu mesa.">
+<title>Bar Rubio · Fuente del Arco</title>
+<meta name="description" content="Bar Rubio, en Fuente del Arco (Badajoz): baguettes, raciones caseras y terraza. Calle Constitución, 3. Teléfono 924 878 174.">
 <link rel="canonical" href="https://nexobalance.github.io/la-encina/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b0a08">
 <meta property="og:type" content="restaurant">
-<meta property="og:title" content="La Encina · Fuente del Arco">
-<meta property="og:description" content="Cocina innovadora con raíz extremeña: técnica de vanguardia, fermentos y brasa de encina, en Fuente del Arco (Badajoz).">
+<meta property="og:title" content="Bar Rubio · Fuente del Arco">
+<meta property="og:description" content="Baguettes, raciones caseras y terraza en Fuente del Arco (Badajoz).">
 <meta property="og:url" content="https://nexobalance.github.io/la-encina/">
 <meta property="og:locale" content="es_ES">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"La Encina","servesCuisine":["Cocina innovadora","Cocina extremeña","Cocina de temporada"],"priceRange":"€€€","acceptsReservations":true,
-"address":{"@type":"PostalAddress","streetAddress":"Plaza Mayor, 1","addressLocality":"Fuente del Arco","addressRegion":"Badajoz","postalCode":"06980","addressCountry":"ES"},
-"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Sunday"],"opens":"13:30","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"13:30","closes":"23:30"}]}
+{"@context":"https://schema.org","@type":"BarOrPub","name":"Bar Rubio","servesCuisine":["Raciones","Bocadillos"],"telephone":"+34 924 878 174","priceRange":"€",
+"address":{"@type":"PostalAddress","streetAddress":"Calle Constitución, 3","addressLocality":"Fuente del Arco","addressRegion":"Badajoz","postalCode":"06980","addressCountry":"ES"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday"],"opens":"10:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"23:30"}]}
 </script>
 <style>
 :root{color-scheme:dark;--bg:#0b0a08;--card:#14120e;--card2:#1b1813;--line:#2b261e;--ink:#efe8d9;--soft:#9a9182;--gold:#c2a566;--gold2:#e3cc93;--ember:#e2682d;
@@ -152,6 +152,18 @@ header.top.solid{background:rgba(11,10,8,.84);backdrop-filter:blur(14px);-webkit
 .al span{font-size:13px;border:1px solid #3a342a;border-radius:999px;padding:2px 10px;color:var(--soft)}
 .al span.ok{border-color:#56613a;color:#c7d19c}
 .empty{color:var(--soft);padding:28px 0}
+
+/* servicios */
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--clin);border-left:1px solid var(--clin)}
+.serv div{border-right:1px solid var(--clin);border-bottom:1px solid var(--clin);padding:28px 24px;display:grid;gap:10px}
+.serv svg{width:40px;height:40px}
+.serv h3{font-size:30px;color:var(--tinta)}
+.serv p{color:var(--tsoft);font-size:15.5px}
+@media(max-width:900px){.serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.serv{grid-template-columns:minmax(0,1fr)}}
+.tel{display:block;font:400 clamp(48px,5.6vw,80px)/1 "Libre Caslon Condensed",serif;color:var(--gold2);text-decoration:none;margin:18px 0 8px}
+.tel:hover{color:var(--gold)}
+.go{display:grid;gap:12px;margin-top:22px}
 
 /* el cuaderno de la abuela */
 .cuad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:48px}
@@ -310,9 +322,9 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <header class="top" id="top">
   <nav class="nav" aria-label="Principal">
-    <div class="links"><a href="#pueblo">El pueblo</a><a href="#carta">La carta</a><a href="#taller">El taller</a><a href="#cuaderno">El cuaderno</a><a href="#visitanos">Visítanos</a></div>
-    <a class="logo" href="#inicio" aria-label="La Encina, inicio"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c2a566" stroke-width="1.6" stroke-linecap="round"><path d="M20 36V22M20 26l-5-4M20 24l5-5"/><path d="M9 20c-4-1-5-7-1-9 0-5 6-7 9-4 2-4 9-3 9 1 5-1 8 4 5 7 3 3 0 8-5 7-1 3-6 4-8 1-3 2-8 1-9-3z"/><path d="M8 36h24"/></svg><span>La Encina<small>Fuente del Arco</small></span></a>
-    <a class="btn" href="#reservar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Reservar mesa</a>
+    <div class="links"><a href="#bar">El bar</a><a href="#carta">La carta</a><a href="#servicios">Servicios</a><a href="#visitanos">Horario y cómo llegar</a></div>
+    <a class="logo" href="#inicio" aria-label="Bar Rubio, inicio"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c2a566" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h15v20a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3z"/><path d="M26 16h3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-3"/><path d="M11 12c0-4 3-6 6-5 1-3 6-3 7 0 3-1 4 2 2 5"/><path d="M15 18v12M19 18v12M23 18v12" stroke-opacity=".5"/></svg><span>Bar Rubio<small>Fuente del Arco</small></span></a>
+    <a class="btn" href="tel:+34924878174"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>924 878 174</a>
   </nav>
 </header>
 
@@ -321,31 +333,31 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
   <div class="stage">
     <canvas id="fire" aria-hidden="true"></canvas>
     <div class="hero-in">
-      <p class="eye">Cocina innovadora · raíz extremeña</p>
-      <h1>A la brasa <em>de encina</em></h1>
-      <p class="lead">El recetario del pueblo, llevado a la vanguardia: fermentos, maduraciones y técnica de precisión sobre producto de la dehesa y fuego de encina.</p>
+      <p class="eye">Bar · Fuente del Arco</p>
+      <h1>Bar <em>Rubio</em></h1>
+      <p class="lead">Baguettes, raciones caseras y terraza en Fuente del Arco. De martes a domingo.</p>
     </div>
-    <span class="coord l">Campiña Sur</span><span class="coord r">Fuente del Arco · Badajoz</span>
-    <div class="cta"><a class="btn" href="#reservar">Reservar mesa</a><button class="btn line" type="button" data-open="Raciones">Ver carta</button></div>
+    <span class="coord l">Calle Constitución, 3</span><span class="coord r">Fuente del Arco · Badajoz</span>
+    <div class="cta"><button class="btn" type="button" data-open="Raciones">Ver la carta</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Bar+Rubio+Calle+Constituci%C3%B3n+3+Fuente+del+Arco" target="_blank" rel="noopener">Cómo llegar</a></div>
   </div>
 </section>
 
-<section class="band cal" id="pueblo">
+<section class="band cal" id="bar">
   <div class="wrap">
-    <p class="eye">Nº 01 · El pueblo</p>
+    <p class="eye">Nº 01 · El bar</p>
     <div class="pueblo">
-      <p class="big">Una plaza, una iglesia con su nido de cigüeñas y una <em>encina en la puerta</em>. Y dentro, una cocina que mira hacia delante.</p>
+      <p class="big">El bar del pueblo para el <em>almuerzo, el tapeo y la cena</em>, en la calle Constitución de Fuente del Arco.</p>
       <div class="txt">
-        <p>La Encina ocupa la casa de labor de la plaza de Fuente del Arco, en la Campiña Sur, entre la dehesa y la sierra. Paredes de cal, zócalo de almagre, vigas de castaño y una lumbre que no se apaga en todo el invierno.</p>
-        <p>Partimos de lo que nos trae el pueblo (el cordero de los pastores, el queso del valle, el aceite de la almazara) y lo pasamos por un taller de fermentos, maduraciones y cocciones de precisión. Ningún plato de la carta existía antes: todos nacen de uno que sí.</p>
-        <span class="note hand">“Innovar es que la abuela lo pruebe y diga: esto es lo mío, pero mejor.”</span>
+        <p>En Bar Rubio hay baguettes para cualquier hora y raciones para compartir: jamón, presa, carrillada, chipirones, croquetas caseras o una cazuela del día.</p>
+        <p>Tenemos terraza, carta de vinos y tronas para los más pequeños. Y si vienes en temporada, pide el tomate del pueblo.</p>
+        <span class="note hand">Te esperamos de martes a domingo.</span>
       </div>
     </div>
     <div class="datos">
-      <div><b>40+</b><span>fermentos y curados propios en la despensa</span></div>
-      <div><b>12 km</b><span>hasta el pastor más lejano de la carne</span></div>
-      <div><b>100 %</b><span>leña de encina en la brasa</span></div>
-      <div><b>4</b><span>cartas al año, una por estación</span></div>
+      <div><b>14</b><span>baguettes en la carta</span></div>
+      <div><b>19</b><span>raciones para compartir</span></div>
+      <div><b>6</b><span>días abiertos a la semana</span></div>
+      <div><b>3 €</b><span>desde, el montado de lomo</span></div>
     </div>
   </div>
   <div class="skyline" id="skyline" aria-hidden="true"></div>
@@ -354,84 +366,35 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 <section class="band" id="carta">
   <div class="wrap">
     <div class="shead">
-      <div><p class="eye">Nº 02 · La carta</p><h2>Nuestra carta</h2><p class="sub">Baguettes recién hechas y raciones para compartir en la mesa, con producto del pueblo.</p></div>
-      <div class="acts"><button class="btn" type="button" data-open="Raciones">Ver carta completa</button><button class="btn line" type="button" data-open="Baguet">Baguettes</button></div>
+      <div><p class="eye">Nº 02 · La carta</p><h2>Nuestra carta</h2><p class="sub">Baguettes recién hechas y raciones para compartir en la mesa.</p></div>
+      <div class="acts"><button class="btn" type="button" data-open="Raciones">Raciones</button><button class="btn line" type="button" data-open="Baguet">Baguettes</button></div>
     </div>
     <div class="cats" id="cats" tabindex="0" aria-label="Partes de la carta"></div>
-    <div class="cnav"><button type="button" id="cPrev" aria-label="Anterior">←</button><button type="button" id="cNext" aria-label="Siguiente">→</button></div>
   </div>
 </section>
 
-<section class="band" id="taller">
+<section class="band cal" id="servicios">
   <div class="wrap">
-    <div class="shead"><div><p class="eye">Nº 03 · El taller</p><h2>Donde la tradición se investiga</h2><p class="sub">Detrás de la cocina hay un pequeño laboratorio. Aquí se fermenta, se madura y se prueba cada idea durante meses antes de llegar a la mesa. Estas son las técnicas que más usamos.</p></div></div>
-    <div class="lab" id="lab"></div>
-  </div>
-</section>
-
-<section class="band cal" id="cuaderno">
-  <div class="wrap">
-    <p class="eye">Nº 04 · El cuaderno de la abuela</p>
-    <h2>Así se hacía en casa</h2>
-    <p class="sub">Las recetas salen de un cuaderno de tapas de hule que pasó de la abuela Petra a la cocina. A la izquierda, lo que ella escribió. A la derecha, lo que sale del taller sin traicionarla.</p>
-    <div class="cuad">
-      <div>
-        <div class="rtabs" role="tablist" aria-label="Recetas del cuaderno" id="rtabs"></div>
-        <article class="hoja" id="hoja"></article>
-      </div>
-      <div class="giro" id="giro"></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="cocina">
-  <div class="wrap">
-    <p class="eye">Nº 05 · Cocina 360</p>
-    <h2>Una vuelta entera</h2>
-    <p class="sub">De la tierra a la cocina, de la cocina a tu mesa y de tu mesa otra vez al pueblo.</p>
-    <div class="c360" id="c360"></div>
-  </div>
-</section>
-
-<section class="band" id="temporada" style="padding-top:0">
-  <div class="wrap">
-    <div class="shead"><div><p class="eye">Nº 06 · Temporada</p><h2>Lo que manda el campo</h2><p class="sub">La carta cambia cuatro veces al año. Esto es lo que trae ahora la estación.</p></div><div class="stabs tabs" role="tablist" aria-label="Estaciones" id="stabs"></div></div>
-    <div class="season" id="season"></div>
-  </div>
-</section>
-
-<section class="band cal" id="calendario">
-  <div class="wrap">
-    <p class="eye">Nº 07 · El año en el pueblo</p>
-    <h2>Cada mes tiene su mesa</h2>
-    <p class="sub">Las fechas grandes de la casa siguen el calendario del campo: la matanza, el aceite nuevo, el esquileo, la vendimia y la montanera.</p>
-    <div class="year" id="year"></div>
-  </div>
-</section>
-
-<section class="band" id="insignia">
-  <div class="wrap">
-    <p class="eye">Nº 08 · Platos de la casa</p>
-    <h2>Los que nos definen</h2>
-    <div class="sigs" id="sigs"></div>
-  </div>
-</section>
-
-<section class="band cal" id="casa">
-  <div class="wrap">
-    <div class="shead"><div><p class="eye">Nº 09 · Los nuestros</p><h2>A pocos kilómetros</h2><p class="sub">Trabajamos con ganaderos, hortelanos y queseros de la comarca a los que llamamos por su nombre. Cada hito marca lo que hay de su casa a nuestra cocina.</p></div></div>
-    <div class="prods" id="prods"></div>
+    <p class="eye">Nº 03 · Servicios</p>
+    <h2>Para estar a gusto</h2>
+    <div class="serv"><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16 20 6l14 10H6z"/><path d="M20 16v18M12 34h16M10 24h20M14 24v10M26 24v10"/></svg><h3>Terraza</h3><p>Para comer o tomar algo al fresco.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h12l-1 10a5 5 0 0 1-10 0zM20 20v12M14 34h12"/></svg><h3>Carta de vinos</h3><p>Para acompañar las raciones.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v28M28 6v28M12 18h16M12 26h16M8 34h8M24 34h8"/></svg><h3>Tronas para bebés</h3><p>Venid con los peques sin problema.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="30" height="20" rx="3"/><path d="M5 16h30M10 25h8"/></svg><h3>Pago con tarjeta</h3><p>Tarjeta o efectivo, como prefieras.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="5"/><path d="M16 28V12h5a5 5 0 0 1 0 10h-5"/></svg><h3>Aparcamiento</h3><p>Fácil para aparcar cerca.</p></div><div><svg viewBox="0 0 40 40" fill="none" stroke="#9b3a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="8" r="3"/><path d="M20 12v10h8l3 9M20 17h7M14 20a9 9 0 1 0 11 11"/></svg><h3>Accesible</h3><p>Entrada y local accesibles.</p></div></div>
   </div>
 </section>
 
 <section class="band" id="reservar">
   <div class="wrap">
-    <p class="eye">Nº 10 · Reservas</p>
-    <h2>Tu mesa en la plaza</h2>
+    <p class="eye">Nº 04 · Mesa</p>
+    <h2>¿Venís en grupo?</h2>
     <div class="book">
       <div class="panel">
-        <h3>Mesa para comer o cenar</h3>
-        <p>Hasta 10 personas. Para grupos más grandes, pide una propuesta.</p>
+        <h3>Llámanos</h3>
+        <p>La forma más rápida de guardar mesa o preguntar por la cazuela del día.</p>
+        <a class="tel" href="tel:+34924878174">924 878 174</a>
+        <div class="go"><a class="btn" href="tel:+34924878174">Llamar ahora</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Bar+Rubio+Calle+Constituci%C3%B3n+3+Fuente+del+Arco" target="_blank" rel="noopener">Cómo llegar</a></div>
+      </div>
+      <div class="panel">
+        <h3>Déjanos tu petición</h3>
+        <p>Rellena los datos y llámanos, o envíanoslos cuando activemos las reservas online.</p>
         <form id="rf" novalidate>
           <div class="row">
             <label for="rDate">Día<input type="date" id="rDate"></label>
@@ -442,28 +405,8 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
             <label for="rName">Nombre<input id="rName" autocomplete="name"></label>
             <label for="rTel">Teléfono<input id="rTel" type="tel" autocomplete="tel"></label>
           </div>
-          <label for="rNotes">Alergias o algo que debamos saber<textarea id="rNotes" placeholder="Una persona celíaca, venimos con un carrito…"></textarea></label>
           <button class="btn" type="submit">Pedir la mesa</button>
           <div id="rOk" aria-live="polite"></div>
-          <p class="hint">También por teléfono: +34 555 123 456</p>
-        </form>
-      </div>
-      <div class="panel" id="eventos">
-        <h3>Celebraciones y grupos</h3>
-        <p>Comidas familiares, empresa, bodas pequeñas o la casa entera para vosotros.</p>
-        <form id="ef" novalidate>
-          <div class="row">
-            <label for="eType">Tipo<select id="eType"><option>Celebración familiar</option><option>Comida de empresa</option><option>Boda pequeña</option><option>Restaurante en exclusiva</option><option>Otro</option></select></label>
-            <label for="eDate">Fecha aproximada<input type="date" id="eDate"></label>
-          </div>
-          <div class="row">
-            <label for="ePeople">Personas<input type="number" id="ePeople" min="10" max="80" value="20"></label>
-            <label for="eName">Nombre<input id="eName" autocomplete="name"></label>
-          </div>
-          <label for="eContact">Teléfono o correo<input id="eContact"></label>
-          <label for="eMsg">Cuéntanos la idea<textarea id="eMsg"></textarea></label>
-          <button class="btn line" type="submit">Pedir propuesta</button>
-          <div id="eOk" aria-live="polite"></div>
         </form>
       </div>
     </div>
@@ -472,21 +415,23 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <section class="band cal" id="visitanos">
   <div class="wrap">
-    <p class="eye">Nº 11 · Visítanos</p>
-    <h2>En la plaza, junto a la encina</h2>
+    <p class="eye">Nº 05 · Horario y cómo llegar</p>
+    <h2>Calle Constitución, 3</h2>
     <div class="visit">
-      <div class="mapa" id="mapa" role="img" aria-label="Plano dibujado a mano: La Encina en la Plaza Mayor, frente a la iglesia, con aparcamiento a dos minutos"></div>
       <div>
         <p class="hint">Dirección</p>
-        <p class="addr">Plaza Mayor, 1<br>06980 Fuente del Arco, Badajoz</p>
+        <p class="addr">Calle Constitución, 3<br>06980 Fuente del Arco, Badajoz</p>
+        <div class="go" style="grid-template-columns:repeat(2,max-content)"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Bar+Rubio+Calle+Constituci%C3%B3n+3+Fuente+del+Arco" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn line" href="tel:+34924878174">924 878 174</a></div>
+        <h3>Cerca del bar</h3>
         <ul class="near">
-          <li>Aparcamiento<span>gratuito, a dos minutos</span></li>
-          <li>Accesibilidad<span>sin escalones, aseo adaptado</span></li>
           <li>Ermita de Nuestra Señora del Ara<span>pinturas murales</span></li>
           <li>Mina La Jayona<span>monumento natural</span></li>
         </ul>
-        <h3>Horario</h3>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Horario</h3>
         <ul class="hours" id="hours"></ul>
+        <p class="hint" style="margin-top:12px">Horario de la ficha de Google del bar. En festivos puede cambiar: llama para confirmar.</p>
       </div>
     </div>
   </div>
@@ -495,13 +440,12 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
 
 <footer>
   <div class="fgrid">
-    <div class="flinks"><a href="#reservar">Reservar</a><a href="#carta">La carta</a><a href="#cuaderno">El cuaderno</a><a href="#eventos">Celebraciones</a><a href="#visitanos">Visítanos</a></div>
-    <div><p class="hint">Fuente del Arco · Badajoz</p><p style="margin-top:8px">Plaza Mayor, 1<br>+34 555 123 456</p><p class="hand" style="font-size:26px;color:var(--gold);margin-top:22px;transform:rotate(-2deg)">Se come despacio. Se vuelve siempre.</p></div>
-    <div><p><b style="color:var(--gold2);font-weight:600">El aviso de cada temporada</b></p><p class="hint" style="margin-top:6px">Cuatro correos al año, cuando cambia la carta, con reserva preferente.</p>
-      <form id="nf" novalidate><input id="nMail" type="email" placeholder="Tu correo" aria-label="Tu correo"><button class="btn" type="submit">Avisadme</button></form><div id="nOk" class="hint" aria-live="polite" style="margin-top:8px"></div></div>
+    <div class="flinks"><a href="#carta">La carta</a><a href="#servicios">Servicios</a><a href="#visitanos">Horario</a><a href="tel:+34924878174">Llamar</a></div>
+    <div><p class="hint">Fuente del Arco · Badajoz</p><p style="margin-top:8px">Calle Constitución, 3<br><a href="tel:+34924878174">924 878 174</a></p></div>
+    <div><p class="hand" style="font-size:30px;color:var(--gold);transform:rotate(-2deg)">El bar del pueblo.</p></div>
   </div>
-  <div class="marca" aria-hidden="true">La Encina</div>
-  <small>Contenido de ejemplo: la carta, los precios, los productores, las recetas, el horario, la dirección exacta y el teléfono son provisionales.</small>
+  <div class="marca" aria-hidden="true">Bar Rubio</div>
+  <small>Precios de la carta del bar; pueden cambiar. Pregunta siempre por los alérgenos.</small>
 </footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
@@ -509,8 +453,8 @@ footer small{display:block;max-width:1360px;margin:28px auto 0;color:#6f685b;fon
   <div class="pn">
     <header><h3 id="shT">La carta</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></header>
     <div class="tabs" role="tablist" id="mtabs"></div>
-        <div id="dishes"></div>
-    <p class="hint" style="margin-top:20px">Alérgenos: pregúntanos siempre. Adaptamos lo que podemos y te decimos con sinceridad lo que no.</p>
+    <div id="dishes"></div>
+    <p class="hint" style="margin-top:20px">Alérgenos: pregúntanos siempre antes de pedir.</p>
   </div>
 </div>
 
@@ -527,7 +471,7 @@ const send = txt => { if (!WHATSAPP) return false; location.href = 'https://wa.m
 /* cabecera opaca al bajar */
 const top = $('#top'); const onScroll = () => top.classList.toggle('solid', scrollY > 40); addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-/* el pueblo: casas, iglesia con cigüeñas y encina (misma forma en la portada y en el dibujo) */
+/* el pueblo: casas, iglesia y árbol (misma forma en la portada y en el dibujo) */
 const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const village = (Uw, seed = 11) => {
   const r = rng(seed), houses = [];
@@ -647,20 +591,12 @@ const MENU = [
 const euro = p => p.toLocaleString('es-ES', { minimumFractionDigits: p % 1 ? 2 : 0 }) + ' €';
 const CATS = [['Baguet', 'baguet'], ['Raciones', 'entrantes']];
 
-const SEASONS = {
-  primavera: { n: 'Primavera', come: [['Espárrago triguero', 'cogido en el campo'], ['Criadillas de tierra', 'solo unas semanas'], ['Cordero merino', 'pastores de la sierra'], ['Habas tiernas', 'huerta de Julián']], go: [['Cardillos', 'hasta abril'], ['Naranja', 'de los patios']], menu: 'Primavera en la sierra', steps: ['Espárragos trigueros a la brasa, yema curada', 'Criadillas de tierra con huevo de corral', 'Habitas, menta y jamón de bellota', 'Cordero merino, ajos tiernos', 'Repápalos, fresas y leche de oveja'], price: 62 },
-  verano: { n: 'Verano', come: [['Tomate de huerta', 'variedades antiguas'], ['Pimiento', 'para asar a la leña'], ['Melón', 'de la vega del Guadiana'], ['Higos', 'de las higueras del pueblo']], go: [['Espárrago', 'hasta mayo'], ['Criadillas', 'ya no salen']], menu: 'Huerta y fuego', steps: ['Gazpacho clarificado de tomate fermentado', 'Zorongollo de pimientos de la leña', 'Tenca en escabeche suave', 'Presa ibérica a la brasa de encina', 'Melón, higos y helado de queso de oveja'], price: 62 },
-  otono: { n: 'Otoño', come: [['Tanas', 'setas de la dehesa'], ['Bellota', 'empieza la montanera'], ['Membrillo', 'del huerto viejo'], ['Granada', 'de los patios']], go: [['Tomate', 'primeras lluvias'], ['Higos', 'fin de septiembre']], menu: 'Montanera', steps: ['Tanas a la brasa, aceite nuevo', 'Crema de castaña y torrezno de ibérico', 'Perdiz en escabeche tibio', 'Prueba de cerdo ibérico con pimentón de la Vera', 'Técula mécula, membrillo y granada'], price: 65 },
-  invierno: { n: 'Invierno', come: [['Matanza', 'embutido curado en casa'], ['Cardillos', 'del campo'], ['Aceite nuevo', 'recién molido'], ['Naranja', 'de los patios']], go: [['Tanas', 'hasta las heladas'], ['Membrillo', 'último dulce']], menu: 'Invierno en la dehesa', steps: ['Migas en tres texturas, garum de ibérico', 'Garbanzos con cardillos', 'Bacalao con zorongollo', 'Paletilla de cordero merino 24 horas a la brasa', 'Perrunillas tibias y helado de canela'], price: 65 }};
-const now = new Date(), mo = now.getMonth();
-const nowSeason = mo <= 1 || mo === 11 ? 'invierno' : mo <= 4 ? 'primavera' : mo <= 7 ? 'verano' : 'otono';
-let sOn = nowSeason;
+const now = new Date();
 
 /* tarjetas de la carta */
 const pad2 = n => String(n).padStart(2, '0');
 $('#cats').innerHTML = CATS.map(([c, k]) => { const n = MENU.filter(d => d.c === c).length; return `<button class="cat" type="button" data-open="${c}">${ART[k]}<i>${pad2(CATS.findIndex(x => x[0] === c) + 1)}</i><span><b>${c}</b><small>${n} platos</small></span></button>`; }).join('');
 const slide = d => { const t = $('#cats'), w = t.querySelector('.cat').offsetWidth + 16; t.scrollBy({ left: d * w, behavior: still ? 'auto' : 'smooth' }); };
-$('#cPrev').onclick = () => slide(-1); $('#cNext').onclick = () => slide(1);
 $('#cats').addEventListener('keydown', e => { if (e.key === 'ArrowRight') slide(1); if (e.key === 'ArrowLeft') slide(-1); });
 
 /* panel de carta */
@@ -681,96 +617,9 @@ document.addEventListener('click', e => { const o = e.target.closest('[data-open
 addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('on')) closeMenu(); });
 drawMenu();
 
-/* el cuaderno de la abuela */
-const RECETAS = [
-  { k: 'Caldereta', t: 'Caldereta de cordero', de: 'para las fiestas de agosto',
-    ing: ['un cordero de la sierra, en trozos', 'una cabeza de ajos', '<s>dos</s> tres pimientos choriceros', 'laurel y una guindilla', 'un vaso de vino de pitarra', 'el hígado, frito y majado'],
-    paso: 'Al fuego de leña toda la mañana. Moverlo poco.', ojo: '¡No se le mete prisa!',
-    giro: 'Paletilla madurada 14 días, cocinada 24 horas a 64 °C y glaseada en la brasa de encina. El jugo se reduce con el hígado majado y ahumado: como ella, pero más profundo.', queda: 'El majado de hígado, el pimiento choricero y el vino de pitarra.', cambia: 'Maduración, cocción a temperatura exacta y la brasa al final, para el punto tostado.', p: 'Caldereta de cordero' },
-  { k: 'Migas', t: 'Migas del campo', de: 'para los días de matanza',
-    ing: ['pan de dos días, en láminas finas', 'agua con sal para mojarlo', 'una cabeza de ajos', 'torreznos y chorizo', 'pimentón de la Vera, del dulce'],
-    paso: 'Remojar la víspera. Moverlas sin parar hasta que suelten.', ojo: 'Con uvas, o con café como el abuelo',
-    giro: 'Migas en tres texturas: crujientes, al humo de encina y en aire de pan tostado. Torrezno lacado en garum de ibérico, uva fermentada y una yema curada en sal que se rompe en la mesa.', queda: 'El pan de hogaza, el ajo y el pimentón de la Vera.', cambia: 'Las texturas, el garum de la casa en lugar de sal y las uvas fermentadas para cortar la grasa.', p: 'Migas extremeñas' },
-  { k: 'Perrunillas', t: 'Perrunillas', de: 'para la boda de la Mari',
-    ing: ['un kilo de harina', 'medio de manteca de cerdo', 'medio de azúcar', 'dos huevos', 'la cáscara rallada de un limón', 'un chorrito de anís'],
-    paso: 'Amasar con las manos frías. Al horno de leña, con la puerta entornada.', ojo: 'Que se abran por arriba',
-    giro: 'Perrunilla tibia recién horneada y helado de leche de oveja de la quesería del valle montado al nitrógeno delante de ti, con canela tostada.', queda: 'La manteca, el limón y el anís. Sin tocar.', cambia: 'El contraste: tibia del horno contra un helado hecho a −196 °C.', p: 'Perrunillas' }];
-let recOn = 0;
-const drawRec = () => {
-  $('#rtabs').innerHTML = RECETAS.map((r, i) => `<button role="tab" type="button" aria-selected="${i === recOn}" data-r="${i}">${r.k}</button>`).join('');
-  const r = RECETAS[recOn];
-  $('#hoja').innerHTML = `<h3>${r.t}</h3><p class="de">${r.de}</p><ul>${r.ing.map(x => `<li>${x}</li>`).join('')}</ul><p class="paso">${r.paso}</p><span class="ojo">${r.ojo}</span>`;
-  $('#giro').innerHTML = `<p class="eye">Lo que hacemos nosotros</p><h3>${r.p}</h3><p>${r.giro}</p><dl><dt>Se queda</dt><dd>${r.queda}</dd><dt>Cambia</dt><dd>${r.cambia}</dd></dl><p class="cita">“Si un plato de la abuela no mejora, se queda como estaba.”</p><p style="margin-top:22px"><button class="arrow" type="button" data-open="Raciones">Ver la carta</button></p>`;
-};
-drawRec();
-$('#rtabs').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { recOn = +b.dataset.r; drawRec(); } });
-
-/* el taller */
-const LAB = [
-  ['F-01', 'Fermentación', 'Garum de ibérico', '180', 'días', 'Recortes del cerdo ibérico fermentados con sal y koji hasta lograr un caldo profundo que sustituye a la sal en media carta.', 'Migas, secreto, garbanzos'],
-  ['M-02', 'Maduración', 'Cordero madurado', '14', 'días', 'Paletillas de merino maduradas en cámara propia, envueltas en su propia grasa, para concentrar sabor y ternura.', 'Caldereta 24 horas'],
-  ['B-03', 'Brasa de precisión', 'Encina seca', '18', 'meses', 'Leña de poda de la dehesa secada año y medio; cocinamos con sonda y tres zonas de calor medidas, no a ojo.', 'Toda la brasa'],
-  ['T-04', 'Baja temperatura', 'Cocción lenta exacta', '64', '°C', 'La caldereta de la abuela, pero 24 horas a temperatura fija: la textura de siempre sin perder jugo.', 'Caldereta, garbanzos'],
-  ['N-05', 'Frío extremo', 'Helados al nitrógeno', '−196', '°C', 'Helado de bellota y de leche de oveja montado al momento con nitrógeno líquido: cristal más fino y sabor más limpio.', 'Repápalos, perrunillas'],
-  ['R-06', 'Cero desperdicio', 'Del recorte al plato', '0', '% basura orgánica', 'Lo que sobra de un plato es la base de otro: pieles a aceites, huesos a jugos y el pan del día anterior a migas y aire de pan.', 'Toda la carta']];
-$('#lab').innerHTML = LAB.map(([c, k, t, n, u, p, en]) => `<article class="ficha"><div class="cod"><span>${c} · ${k.toUpperCase()}</span><span>●</span></div><p class="dato">${n}<small>${u}</small></p><h3>${t}</h3><p>${p}</p><p class="en"><b>Lo encuentras en:</b> ${en}</p></article>`).join('');
-
-/* el año en el pueblo */
-const YEAR = [['Ene', 'Cena de matanza', 'La mesa larga del invierno: embutido de casa y caldo de cocido.'], ['Feb', 'Aceite nuevo', 'Cata con la almazara, con pan tostado y sal.'], ['Mar', 'Espárragos trigueros', 'Los primeros del campo, a la brasa.'], ['Abr', 'Criadillas de tierra', 'Solo unas semanas, con huevo de corral.'], ['May', 'Esquileo', 'Comida con los pastores al acabar el esquileo.'], ['Jun', 'San Juan en la plaza', 'Cena al fresco con mesas en la calle.'], ['Jul', 'Noches de gazpacho', 'Terraza hasta tarde, con melón y gazpacho helado.'], ['Ago', 'Fiestas', 'Caldereta de fiesta para quien vuelve al pueblo.'], ['Sep', 'Vendimia', 'Visita a la bodega de la Ribera del Guadiana.'], ['Oct', 'Tanas y castañas', 'Setas de la dehesa y la primera lumbre del año.'], ['Nov', 'Montanera', 'El cerdo ibérico empieza a comer bellota.'], ['Dic', 'Perrunillas', 'Horno de leña encendido para la Navidad.']];
-$('#year').innerHTML = YEAR.map(([m, h, p], i) => `<div class="mes${i === new Date().getMonth() ? ' hoy' : ''}"><b>${m}</b><h4>${h}</h4><p>${p}</p></div>`).join('');
-
-/* cocina 360 */
-const ic = p => `<svg viewBox="0 0 64 64" fill="none" stroke="${G}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const C360 = [
-  ['Origen', 'De la tierra', 'Producto de temporada, de vecinos con nombre y apellido, y aprovechado entero: de la raíz a la hoja.', ['Ibérico, cordero merino y quesos de oveja de la comarca', 'Lo que sobra de un plato es la base de otro', 'Si no es temporada, no está en la carta'], ic('<path d="M32 56V30M32 38l-9-7M32 34l9-8"/><path d="M14 28c-6-2-7-11-1-14 0-8 9-11 14-6 3-6 14-5 14 2 8-2 12 6 8 11 5 5 0 12-8 11-2 5-10 6-13 2-5 3-12 1-14-6z"/><path d="M10 56h44"/>')],
-  ['Técnica', 'Al taller', 'Las recetas de siempre pasadas por técnica de vanguardia para que sepan más a lo que son.', ['Brasa de precisión con leña de encina', 'Garum, koji, miso y curados propios', 'Baja temperatura, nitrógeno y aires'], ic('<path d="M12 40h40M12 46h40M18 40l-4 16M26 40l-2 16M38 40l2 16M46 40l4 16"/><path d="M24 34c-2-8 6-10 4-18 8 6 8 12 6 18M34 34c0-6 6-8 4-14 6 6 6 10 4 14"/>')],
-  ['Mesa', 'Y de vuelta al pueblo', 'Una sala tranquila, sin prisa, donde te contamos de dónde viene cada plato.', ['Sobremesa sin mirar el reloj', 'Menú para vecinos entre semana', 'Cenas con productores en cada estación'], ic('<circle cx="32" cy="30" r="14"/><circle cx="32" cy="30" r="8"/><path d="M10 14v20M7 14v8c0 3 6 3 6 0v-8M54 14c-4 3-5 10-4 18h4v22M10 34v20"/>')]];
-$('#c360').innerHTML = C360.map(([k, t, p, l, svg]) => `<article class="pill">${svg}<h3>${k}<br><span style="color:var(--soft);font-size:.7em">${t}</span></h3><p>${p}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
-
-/* temporada */
-const drawSeason = () => {
-  $('#stabs').innerHTML = Object.entries(SEASONS).map(([k, s]) => `<button role="tab" type="button" aria-selected="${k === sOn}" data-s="${k}">${s.n}${k === nowSeason ? ' · ahora' : ''}</button>`).join('');
-  const s = SEASONS[sOn], li = a => a.map(([x, y]) => `<li><span>${x}</span><small>${y}</small></li>`).join('');
-  $('#season').innerHTML = `<div class="sbox"><h3>Llega</h3><ul>${li(s.come)}</ul></div>
-    <div class="sbox"><h3>Se despide</h3><ul>${li(s.go)}</ul>${sOn === nowSeason ? `<span class="tag">Último fin de semana con ${s.go[0][0].toLowerCase()}</span>` : ''}</div>`;
-};
-drawSeason();
-$('#stabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { sOn = b.dataset.s; drawSeason(); } });
-
-/* platos de la casa */
-const big = (inner, glow) => `<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="b${glow.slice(1)}" cx=".5" cy=".5" r=".65"><stop offset="0" stop-color="${glow}"/><stop offset="1" stop-color="#0b0a08"/></radialGradient></defs><rect width="600" height="420" fill="url(#b${glow.slice(1)})"/><g fill="none" stroke="${G}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
-const SIGS = [
-  ['Caldereta, 24 horas', 'La caldereta de cordero de las fiestas del pueblo.', 'Paletilla 24 horas a baja temperatura y final en brasa de encina; jugo de caldereta.', 'Cordero merino de los pastores de la sierra, a 12 km.',
-    big('<ellipse cx="300" cy="215" rx="190" ry="150"/><ellipse cx="300" cy="215" rx="140" ry="108" stroke="' + G2 + '"/><path d="M218 220c10-46 90-70 150-40 34 16 30 52-6 62-50 14-128 12-144-22z"/><path d="M236 214c24-24 92-32 128-12"/><path d="M366 186l70-38M430 140l14 16" stroke="' + G2 + '"/><ellipse cx="262" cy="250" rx="34" ry="12"/><path d="M340 250c10 6 26 6 34-2"/>', '#3d2612')],
-  ['Gazpacho extremeño', 'El gazpacho de pan y tomate de las tardes de verano.', 'Tomate de huerta, huevo de corral y pan de hogaza al humo de encina.', 'Tomates de la huerta de Julián, a 3 km.',
-    big('<ellipse cx="300" cy="215" rx="190" ry="150"/><ellipse cx="300" cy="210" rx="120" ry="90" stroke="' + G2 + '"/><path d="M190 214c30 18 190 18 220 0" stroke-opacity=".6"/><ellipse cx="300" cy="200" rx="34" ry="22"/><circle cx="300" cy="198" r="12" stroke="' + G2 + '"/><path d="M360 190l50-14M362 204l50-14"/><circle cx="240" cy="232" r="3"/><circle cx="262" cy="176" r="3"/><circle cx="350" cy="240" r="3"/>', '#3f1d10')],
-  ['Repápalos con helado de bellota', 'Los buñuelos de pan en leche de las abuelas.', 'Leche de canela infusionada y helado de bellota de la dehesa.', 'Leche de oveja de la quesería del valle, a 8 km.',
-    big('<ellipse cx="300" cy="215" rx="190" ry="150"/><path d="M190 220c20 50 200 50 220 0"/><circle cx="260" cy="200" r="30" stroke="' + G2 + '"/><circle cx="320" cy="214" r="28"/><circle cx="290" cy="170" r="26"/><ellipse cx="370" cy="180" rx="30" ry="22" stroke="' + G2 + '"/><path d="M360 160c6-12 18-14 24-4"/><path d="M230 250c20 8 60 10 80 4" stroke-opacity=".6"/>', '#35260f')]];
-$('#sigs').innerHTML = SIGS.map(([n, r, g, p, art]) => `<article class="sig"><div class="art">${art}</div><div class="tx"><h3>${n}</h3><dl><dt>Raíz</dt><dd>${r}</dd><dt>Giro</dt><dd>${g}</dd><dt>Producto</dt><dd>${p}</dd></dl><a class="arrow" href="#reservar">Reservar para probarlo</a></div></article>`).join('');
-
-/* productores */
-const PRODS = [['Huerta de Julián', 'Tomates, pimientos y hortalizas', 3], ['Granja de Rosa', 'Huevos de gallinas camperas', 6], ['Miel del Romeral', 'Miel de romero y de encina', 6], ['Quesería del valle', 'Torta y queso de oveja merina', 8], ['Dehesa de los Robles', 'Cerdo ibérico de bellota', 10], ['Pastores de la sierra', 'Cordero merino', 12], ['Almazara de la Campiña', 'Aceite de oliva virgen extra', 22], ['Bodega de la Ribera', 'Vinos de la Ribera del Guadiana', 38]];
-$('#prods').innerHTML = PRODS.map(([n, w, k]) => `<div class="prod"><div class="hito" role="img" aria-label="${k} kilómetros de la cocina"><small>km</small><b>${k}</b></div><div><h3>${n}</h3><p>${w}</p></div></div>`).join('');
-
-/* plano dibujado a mano */
-$('#mapa').innerHTML = `<svg viewBox="0 0 600 440" aria-hidden="true"><g fill="none" stroke="#3a2c20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M0 214c120-6 170 4 210-6M390 206c80 6 140-4 210 4M0 246c120-4 170 4 210-4M390 238c80 4 140-6 210 2" />
-<path d="M262 316c4 50-4 90 2 124M300 316c-2 50 6 90 0 124"/>
-<rect x="210" y="124" width="180" height="192" rx="6" stroke-dasharray="4 5"/>
-<path d="M236 64h90v56h-90zM281 64V36m-9 8h18"/><path d="M226 64l55-18 55 18"/>
-<circle cx="350" cy="276" r="24"/><circle cx="338" cy="266" r="12"/><circle cx="362" cy="270" r="13"/><path d="M350 300v12"/>
-<path d="M404 252h76v64h-76zM460 252v-14h14v14" />
-<path d="M500 120h70v56h-70z" stroke-dasharray="3 4"/><path d="M40 230h-30m10-10-10 10 10 10"/></g>
-<rect x="404" y="252" width="76" height="64" fill="#9b3a22" fill-opacity=".14"/>
-<g fill="#2c3b66" font-family="Caveat,cursive" font-size="24" font-weight="600">
-<text x="232" y="196">Plaza Mayor</text><text x="132" y="100">Iglesia</text><text x="398" y="352" fill="#9b3a22" font-size="30">La Encina</text><text x="320" y="338" font-size="20">la encina</text>
-<text x="506" y="154" font-size="30">P</text><text x="488" y="200" font-size="19">2 min a pie</text><text x="14" y="200" font-size="21">hacia Llerena</text></g>
-<path d="M442 240c-2-14 20-20 24-6" fill="none" stroke="#9b3a22" stroke-width="2" stroke-linecap="round"/><circle cx="442" cy="226" r="6" fill="#9b3a22"/></svg>`;
-
-/* horario y reservas */
-const HOURS = [[1, 'Lunes', null], [2, 'Martes', null], [3, 'Miércoles', [['13:30', '14:00', '14:30', '15:00']]], [4, 'Jueves', [['13:30', '14:00', '14:30', '15:00']]], [5, 'Viernes', [['13:30', '14:00', '14:30', '15:00'], ['20:30', '21:00', '21:30', '22:00']]], [6, 'Sábado', [['13:30', '14:00', '14:30', '15:00'], ['20:30', '21:00', '21:30', '22:00']]], [0, 'Domingo', [['13:30', '14:00', '14:30', '15:00']]]];
-const label = h => h ? h.map(s => s[0] === '13:30' ? '13:30–16:30' : '20:30–23:30').join(' · ') : 'Cerrado';
-$('#hours').innerHTML = HOURS.map(([d, n, h]) => `<li class="${d === now.getDay() ? 'today' : ''}">${n}${d === now.getDay() ? ' · hoy' : ''}<span>${label(h)}</span></li>`).join('');
+/* horario */
+const HOURS = [[1, 'Lunes', null, 'Cerrado'], [2, 'Martes', [['13:30', '14:00', '14:30', '15:00'], ['20:30', '21:00', '21:30', '22:00']], '09:00–23:00'], [3, 'Miércoles', [['13:30', '14:00', '14:30', '15:00'], ['20:30', '21:00', '21:30', '22:00']], '10:00–23:00'], [4, 'Jueves', [['13:30', '14:00', '14:30', '15:00'], ['20:30', '21:00', '21:30', '22:00']], '10:00–23:00'], [5, 'Viernes', [['13:30', '14:00', '14:30', '15:00'], ['20:30', '21:00', '21:30', '22:00']], '10:00–23:00'], [6, 'Sábado', [['13:30', '14:00', '14:30', '15:00'], ['20:30', '21:00', '21:30', '22:00', '22:30']], '12:00–23:30'], [0, 'Domingo', [['13:30', '14:00', '14:30', '15:00'], ['20:30', '21:00', '21:30', '22:00', '22:30']], '12:00–23:30']];
+$('#hours').innerHTML = HOURS.map(([d, n, h, l]) => `<li class="${d === now.getDay() ? 'today' : ''}">${n}${d === now.getDay() ? ' · hoy' : ''}<span>${l}</span></li>`).join('');
 const pad = n => String(n).padStart(2, '0');
 const localISO = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const rDate = $('#rDate'); rDate.min = localISO(now);
@@ -781,7 +630,7 @@ let slot = '';
 const drawSlots = () => {
   const [y, m, d] = rDate.value.split('-').map(Number), day = y ? new Date(y, m - 1, d).getDay() : -1;
   const h = (HOURS.find(x => x[0] === day) || [])[2];
-  if (!h) { slot = ''; $('#slots').innerHTML = '<p>Ese día descansamos. Abrimos de miércoles a domingo.</p>'; return; }
+  if (!h) { slot = ''; $('#slots').innerHTML = '<p>Los lunes cerramos. Abrimos de martes a domingo.</p>'; return; }
   const all = h.flat(); if (!all.includes(slot)) slot = '';
   $('#slots').innerHTML = all.map(t => `<button type="button" aria-pressed="${t === slot}" data-t="${t}">${t}</button>`).join('');
 };
@@ -793,15 +642,10 @@ $('#rf').addEventListener('submit', e => {
   e.preventDefault();
   const name = $('#rName').value.trim(), tel = $('#rTel').value.trim();
   const miss = [!rDate.value && 'el día', !slot && 'la hora', !name && 'tu nombre', !tel && 'un teléfono'].filter(Boolean);
-  if (miss.length) { $('#rOk').innerHTML = `<div class="ok bad"><b>Nos falta ${miss.join(', ')}</b>Complétalo y vuelve a pulsar.</div>`; return; }
-  const msg = `Hola, quiero reservar mesa en La Encina.\nDía: ${fmt(rDate.value)}\nHora: ${slot}\nPersonas: ${$('#rPeople').value}\nNombre: ${name}\nTeléfono: ${tel}${$('#rNotes').value.trim() ? '\nNotas: ' + $('#rNotes').value.trim() : ''}`;
-  const sent = send(msg);
-  $('#rOk').innerHTML = `<div class="ok"><b>Mesa para ${esc($('#rPeople').value)}, ${esc(fmt(rDate.value))} a las ${esc(slot)}</b>${sent ? 'Te abrimos WhatsApp con la reserva escrita: solo tienes que enviarla y te confirmamos.' : 'A nombre de ' + esc(name) + '. Las reservas online aún no están activas: llámanos y te la guardamos.'}</div>`;
+  if (miss.length) { $('#rOk').innerHTML = `<div class="ok bad"><b>Falta ${miss.join(', ')}</b>Complétalo y vuelve a pulsar.</div>`; return; }
+  const sent = send(`Hola, quiero reservar mesa en Bar Rubio.\nDía: ${fmt(rDate.value)}\nHora: ${slot}\nPersonas: ${$('#rPeople').value}\nNombre: ${name}\nTeléfono: ${tel}`);
+  $('#rOk').innerHTML = `<div class="ok"><b>Mesa para ${esc($('#rPeople').value)}, ${esc(fmt(rDate.value))} a las ${esc(slot)}</b>${sent ? 'Te abrimos WhatsApp con la petición escrita: solo tienes que enviarla.' : 'Las reservas online aún no están activas: llámanos al <a href="tel:+34924878174">924 878 174</a> y te la guardamos.'}</div>`;
 });
-$('#ef').addEventListener('submit', e => { e.preventDefault();
-  const sent = send(`Hola, queremos una propuesta en La Encina.\nTipo: ${$('#eType').value}\nFecha: ${$('#eDate').value ? fmt($('#eDate').value) : 'por decidir'}\nPersonas: ${$('#ePeople').value}\nNombre: ${$('#eName').value.trim()}\nContacto: ${$('#eContact').value.trim()}\nIdea: ${$('#eMsg').value.trim()}`);
-  $('#eOk').innerHTML = `<div class="ok"><b>Propuesta para ${esc($('#ePeople').value)} personas: ${esc($('#eType').value.toLowerCase())}</b>${sent ? 'Te abrimos WhatsApp con la petición escrita: envíala y te contestamos en 48 horas.' : 'Las peticiones online aún no están activas: llámanos y lo hablamos.'}</div>`; });
-$('#nf').addEventListener('submit', e => { e.preventDefault(); $('#nOk').textContent = $('#nMail').value.includes('@') ? 'Gracias. El aviso por correo estará disponible muy pronto.' : 'Escribe un correo válido.'; });
 }
 </script>
 

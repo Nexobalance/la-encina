@@ -1,6 +1,6 @@
-# La Encina · Fuente del Arco
+# Bar Rubio · Fuente del Arco
 
-Web del restaurante La Encina (Fuente del Arco, Badajoz): cocina extremeña de siempre, a la brasa de leña de encina.
+Web del Bar Rubio (Calle Constitución, 3 · 06980 Fuente del Arco, Badajoz · 924 878 174).
 
 Web en vivo: https://nexobalance.github.io/la-encina/
 
@@ -8,8 +8,7 @@ Web en vivo: https://nexobalance.github.io/la-encina/
 - Una sola página: `index.html` (HTML, CSS y JavaScript, sin dependencias). Solo carga las fuentes de Google Fonts.
 - Se publica sola con GitHub Pages desde la rama `main`.
 
-## Cosas que cambiar antes de abrir de verdad
-- **Contenido de ejemplo**: carta, precios, productores, horario, dirección exacta y teléfono son provisionales.
-- **Reservas por WhatsApp**: en `index.html`, busca `const WHATSAPP = ''` y pon el número con prefijo, sin espacios (por ejemplo `34600111222`). Desde ese momento, los formularios de reserva y de eventos abren WhatsApp con el mensaje escrito.
-- **Horario**: objeto `HOURS` en `index.html`.
-- **Carta**: lista `MENU`; menús de temporada: `SEASONS`.
+## Qué cambiar
+- **Carta y precios**: lista `MENU` en `index.html` (parte, nombre, precio y nota opcional).
+- **Horario**: lista `HOURS` (días, horas para pedir mesa y texto del horario).
+- **Reservas por WhatsApp**: busca `const WHATSAPP = ''` y pon el número con prefijo, sin espacios (por ejemplo `34600111222`). Mientras esté vacío, la web pide llamar por teléfono.
