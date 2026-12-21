@@ -2,7 +2,7 @@
 
 Web del Bar Rubio (Calle Constitución, 3 · 06980 Fuente del Arco, Badajoz · 924 878 174).
 
-Web en vivo: https://nexobalance.github.io/bar-rubio/
+Web en vivo: https://bar-rubio.github.io/bar-rubio/
 
 ## Cómo está hecha
 - Una sola página: `index.html` (HTML, CSS y JavaScript, sin dependencias). Solo carga las fuentes de Google Fonts.
